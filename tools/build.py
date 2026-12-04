@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "14"
+VER = "15"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -447,17 +447,9 @@ def before_after(n="02"):
     cards = ""
     for i, j in enumerate(JOBS, 1):
         b, a = j["before"], j["after"]
-        tone = "dark" if i % 2 else "light"
         ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in j["done"])
-        cards += f'''<li class="stk stk-{tone} stk-ba" style="--i:{i}">
-  <div class="stk-copy">
-    <div class="stk-top"><span class="stk-n">0{i}</span><span class="stk-tag">Ali's Job</span></div>
-    <h3 class="stk-h">{j["title"]}</h3>
-    <p class="stk-p">{j["text"]}</p>
-    <ul class="stk-list">{ticks}</ul>
-    <div class="stk-btns">{btn_quote(job=j["key"])}<a class="stk-link" href="{SITE["facebook"]}" target="_blank" rel="noopener">See More on Facebook {ic("arrow")}</a></div>
-  </div>
-  <div class="stk-img stk-slider">
+        cards += f'''<article class="bx-card">
+  <div class="bx-slider">
     <div class="ba" style="--pos:50%">
       <img class="ba-after" src="{a[0]}" alt="{esc(a[1])}" width="{j["w"]}" height="{j["h"]}" loading="lazy" decoding="async">
       <div class="ba-before-wrap"><img class="ba-before" src="{b[0]}" alt="{esc(b[1])}" width="{j["w"]}" height="{j["h"]}" loading="lazy" decoding="async"></div>
@@ -467,22 +459,29 @@ def before_after(n="02"):
     </div>
     <span class="ba-hint" aria-hidden="true">{ic("drag")} Drag to compare</span>
   </div>
-</li>'''
-    return f'''<section class="stack-sec ba-sec" id="before-after" aria-labelledby="ba-h">
+  <div class="bx-body">
+    <div class="stk-top"><span class="stk-n">0{i}</span><span class="stk-tag">Ali's Job</span></div>
+    <h3 class="bx-h">{j["title"]}</h3>
+    <p class="bx-p">{j["text"]}</p>
+    <ul class="bx-done">{ticks}</ul>
+    {btn_quote(job=j["key"])}
+  </div>
+</article>'''
+    return f'''<section class="bx-sec" id="before-after" aria-labelledby="ba-h">
   <div class="wrap">
-    <header class="stack-head">
-      {label("From Ali's Own Photos")}
-      <h2 class="h-xl" id="ba-h">Before and <span class="accent">After.</span></h2>
-      <p>Two jobs from the Elite Chippy &amp; Maintenance Facebook page. Drag the handle to compare.</p>
+    <header class="bx-head">
+      <div>{label("From Ali's Own Photos")}<h2 class="h-xl" id="ba-h">Before and <span class="accent">After.</span></h2></div>
+      <div><p>Two jobs from the Elite Chippy &amp; Maintenance Facebook page. Drag the handle to compare.</p>
+        <a class="stk-link" href="{SITE["facebook"]}" target="_blank" rel="noopener">See More on Facebook {ic("arrow")}</a></div>
     </header>
-    <ol class="stack">{cards}</ol>
-    {strip_cta("Got something that needs fixing?", "Send a photo of it. Ali will tell you what it needs and what it will cost.", True)}
+    <div class="bx-grid">{cards}</div>
+    {strip_cta("Got something that needs fixing?", "Send a photo of it. Ali will tell you what it needs and what it will cost.")}
   </div>
 </section>'''
 
 def about_block(n="03"):
     four = "".join(f'<li><span class="f-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
-    return f'''<section class="sec" aria-labelledby="about-h">
+    return f'''<section class="sec sec-beige" aria-labelledby="about-h">
   <div class="wrap ab">
     <figure class="ab-media">{img("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil", 1600, 1067)}
       <figcaption><span>Talk to Ali</span><a href="{TEL}"><strong>{PH}</strong></a></figcaption></figure>

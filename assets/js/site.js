@@ -415,13 +415,13 @@
       })(el);
       el.classList.add("split");
     }
-    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl, .stack-head .h-xl");
+    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl, .stack-head .h-xl, .bx-head .h-xl");
     heads.forEach(split);
     // banner headline plays on load
     $$(".banner h1, .phero-plain h1").forEach(function (h) { requestAnimationFrame(function () { setTimeout(function () { h.classList.add("in"); }, 120); }); });
 
     // 2. images wipe open; section headings rise; icons draw
-    $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .ba").forEach(function (el) { el.classList.add("wipe"); });
+    $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .bx-slider").forEach(function (el) { el.classList.add("wipe"); });
     $$(".tb-ic .i, .way-ic .i, .ticks .i").forEach(function (el) { el.classList.add("draw"); });
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
