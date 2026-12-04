@@ -85,18 +85,6 @@
     });
   }
 
-  /* ---------- reveal on scroll ---------- */
-  if (!reduce && "IntersectionObserver" in window) {
-    var els = $$(".tiles>li,.benefits li,.four li,.area,.way,.rel li,.tb-item,.ab-media,.mosaic figure,.svc-card");
-    var rio = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); rio.unobserve(x.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    els.forEach(function (el) {
-      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
-      el.classList.add("rv"); el.style.transitionDelay = Math.min(sib % 4, 3) * 70 + "ms"; rio.observe(el);
-    });
-  }
-
   /* ---------- modals ---------- */
   var lastFocus = null;
   function openModal(id, job) {
@@ -394,54 +382,6 @@
     if (reduce) return;
     var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    // 1. split headings into words that rise into place
-    function split(el) {
-      if (el.getAttribute("data-split")) return; el.setAttribute("data-split", "1");
-      var n = 0;
-      (function walk(node) {
-        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
-          if (c.nodeType === 3) {
-            var parts = c.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
-            parts.forEach(function (p) {
-              if (!p) return;
-              if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
-              var o = document.createElement("span"); o.className = "w";
-              var i = document.createElement("span"); i.className = "wi"; i.textContent = p;
-              i.style.transitionDelay = (n++ * 55) + "ms"; o.appendChild(i); frag.appendChild(o);
-            });
-            c.parentNode.replaceChild(frag, c);
-          } else if (c.nodeType === 1 && !c.classList.contains("sr-only") && c.tagName !== "BR") walk(c);
-        });
-      })(el);
-      el.classList.add("split");
-    }
-    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl, .stack-head .h-xl, .bx-head .h-xl, .fx-head .h-xl");
-    heads.forEach(split);
-    // banner headline plays on load
-    $$(".banner h1, .phero-plain h1").forEach(function (h) { requestAnimationFrame(function () { setTimeout(function () { h.classList.add("in"); }, 120); }); });
-
-    // 2. images wipe open; section headings rise; icons draw
-    $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .bx-slider, .fx-photo").forEach(function (el) { el.classList.add("wipe"); });
-    $$(".tb-ic .i, .way-ic .i, .ticks .i, .fx-chips .i").forEach(function (el) { el.classList.add("draw"); });
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
-    // a fully clipped element never "intersects", so watch the wrapper instead
-    var wio = new IntersectionObserver(function (en) {
-      en.forEach(function (x) {
-        if (!x.isIntersecting) return;
-        x.target.__wipes.forEach(function (w, k) { setTimeout(function () { w.classList.add("in"); }, k * 90); });
-        wio.unobserve(x.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    $$(".wipe").forEach(function (el) { var p = el.parentNode; if (!p.__wipes) { p.__wipes = []; wio.observe(p); } p.__wipes.push(el); });
-    $$(".split, .draw, .sx-list li, .ba-tabs, .faq-item, .cta-in, .strip, .qb").forEach(function (el) {
-      if (el.matches(".banner h1, .phero-plain h1")) return;
-      if (el.matches(".sx-list li, .faq-item")) { el.classList.add("slide"); el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) * 60) + "ms"; }
-      if (el.matches(".cta-in, .strip, .qb")) el.classList.add("pop");
-      io.observe(el);
-    });
-
     // 3. banner parallax + scroll progress bar
     var bg = $(".banner-bg img"), bar = document.createElement("div");
     bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
@@ -503,6 +443,19 @@
     }
     window.addEventListener("scroll", function () { if (!raf) { raf = true; requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener("resize", upd); upd();
+  })();
+
+  /* ---------- back to top: circular progress ---------- */
+  (function () {
+    var t = $(".totop"); if (!t) return;
+    var ring = $(".totop-p", t), L = 2 * Math.PI * 23;
+    function upd() {
+      var h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
+      ring.style.strokeDashoffset = (L * (1 - p)).toFixed(1);
+      t.classList.toggle("show", scrollY > 500);
+    }
+    window.addEventListener("scroll", upd, { passive: true }); upd();
+    t.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
   })();
 
   onScroll();

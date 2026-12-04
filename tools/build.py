@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "17"
+VER = "19"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -258,7 +258,8 @@ def footer():
       <li><span>{ic("pin")} {SITE["area"]}</span></li></ul>
     </div>
   </div>
-  <div class="wrap foot-base"><p>&copy; <span data-year>2026</span> Elite Chippy &amp; Maintenance. Melbourne, VIC.</p><p><a href="#top">Back to top ↑</a></p></div>
+  <div class="wrap foot-base"><p>&copy; <span data-year>2026</span> Elite Chippy &amp; Maintenance. Melbourne, VIC.</p><p>Carpentry and maintenance, Melbourne</p></div>
+<a class="totop" href="#top" aria-label="Back to top"><svg class="totop-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="totop-p" cx="26" cy="26" r="23"/></svg>{ic("arrow-l", "i totop-i")}</a>
 </footer>
 <div class="mobile-bar" aria-label="Quick contact">
   <a href="{TEL}" class="mb-call">{ic("phone")} Call</a>
@@ -600,7 +601,7 @@ def work_fx():
 
 def quote_fx():
     chips = "".join(f'<li>{ic("check")}{t}</li>' for t in ["Free, no-obligation quote", "Add up to 5 photos", "Goes straight to Ali"])
-    return f'''<section class="fx fx-light" id="quote" aria-labelledby="quote-h">
+    return f'''<section class="fx fx-dark fx-quote" id="quote" aria-labelledby="quote-h">
   <div class="wrap">
     {fx_head("Free Quote", 'What Is <span class="accent">the Job?</span>', "Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.", "quote-h")}
     <ul class="fx-chips">{chips}</ul>
@@ -614,11 +615,16 @@ def faq_fx(items, idp="home-faq"):
   <h3><button class="faq-q" aria-expanded="false" aria-controls="{idp}-{i}" id="{idp}-q{i}">{q}<span class="faq-ic">{ic("plus")}</span></button></h3>
   <div class="faq-a" id="{idp}-{i}" role="region" aria-labelledby="{idp}-q{i}" hidden><p>{a}</p></div>
 </div>''' for i, (q, a) in enumerate(items))
-    return f'''<section class="fx fx-dark" aria-labelledby="{idp}-h">
+    return f'''<section class="fx fx-light" aria-labelledby="{idp}-h">
   <div class="wrap">
     {fx_head("Questions", 'Good <span class="accent">to Know.</span>', "Anything else, ask Ali directly.", idp + "-h")}
-    <div class="faq-list fx-faq">{qs}</div>
-    <div class="fx-btns">{btn_quote()}</div>
+    <div class="faq-map">
+      <div class="map-card">
+        <iframe title="Map of Melbourne, the area Elite Chippy &amp; Maintenance services" src="https://www.google.com/maps?q=Melbourne%20VIC%20Australia&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-info"><span class="stk-tag">Service Area</span><strong>Across Melbourne, VIC</strong><a href="{TEL}">{ic("phone")} {PH}</a></div>
+      </div>
+      <div><div class="faq-list fx-faq">{qs}</div><div class="fx-btns fx-btns-l">{btn_quote()}</div></div>
+    </div>
   </div>
 </section>'''
 
@@ -657,9 +663,8 @@ def build_home():
 {about_fx()}
 {how_fx()}
 {work_fx()}
-{quote_fx()}
 {faq_fx(HOME_FAQS)}
-{cta_final()}'''
+{quote_fx()}'''
     return page("/", "Carpenter Melbourne | Elite Chippy & Maintenance",
                 "Qualified carpenter for decks, pergolas, doors and frames, fit-outs, repairs and maintenance across Melbourne. Residential and commercial. Get a free quote from Ali.",
                 "home", body, [faq_schema(HOME_FAQS), {"@type": "WebSite", "name": SITE["name"], "url": D + "/"}], body_cls="is-home")
@@ -671,8 +676,7 @@ def build_services():
 <section class="sec" aria-label="Services"><div class="wrap">{service_tiles()}
   {strip_cta("Got a few jobs at once?", "Put them all in one request. Ali will quote the lot together.")}</div></section>
 {how_it_works("")}
-{quote_section("What do you need a quote for?")}
-{cta_final()}'''
+{quote_section("What do you need a quote for?")}'''
     return page("/services/", "Carpentry services Melbourne | Elite Chippy & Maintenance",
                 "Decks, pergolas, doors and frames, interior fit-outs, repairs, maintenance, handyman and commercial carpentry across Melbourne. Get a free quote from Ali.",
                 "services", body, [crumb_schema([("Home", "/", ""), ("Services", "/services/", "")])])
@@ -729,8 +733,7 @@ def build_service(s):
     {related(s["slug"])}
     {strip_cta("Ready to get it quoted?", "Send the details now, or ask Ali to call you back.")}
   </div>
-</section>
-{cta_final()}'''
+</section>'''
     svc_schema = {"@type": "Service", "name": s["name"], "serviceType": s["name"], "url": D + path,
                   "description": s["meta"], "provider": {"@id": D + "/#business"}, "areaServed": {"@type": "City", "name": "Melbourne"}}
     return page(path, s["title"], s["meta"], "services", body,
@@ -758,8 +761,7 @@ def build_about():
       <a class="btn btn-dark" href="{SITE["facebook"]}" target="_blank" rel="noopener">{ic("fb")} Follow on Facebook</a></div>
     <ul class="links">{links}</ul>
   </div>
-</section>
-{cta_final()}'''
+</section>'''
     return page("/about/", "About Ali, qualified carpenter Melbourne | Elite Chippy",
                 "Elite Chippy & Maintenance is Ali, a qualified carpenter doing carpentry, repairs and property maintenance across Melbourne for homes and businesses.",
                 "about", body, [crumb_schema([("Home", "/", ""), ("About Ali", "/about/", "")])], og_img="/img/pencil-mark.webp")
@@ -836,8 +838,7 @@ def build_areas():
     <p class="statement">Carpentry, repairs and property maintenance for homes, rentals, shops and offices, wherever you are in Melbourne.</p></div>
     <ul class="links">{links}</ul>
   </div>
-</section>
-{cta_final()}'''
+</section>'''
     return page("/service-areas/", "Carpenter across Melbourne | Elite Chippy & Maintenance",
                 "Elite Chippy & Maintenance does carpentry, repairs and property maintenance across Melbourne, for homes and businesses. Get a free quote or request a callback.",
                 "areas", body, [crumb_schema([("Home", "/", ""), ("Service areas", "/service-areas/", "")])])

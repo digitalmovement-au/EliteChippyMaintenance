@@ -1069,3 +1069,53 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 @media (max-width:640px){.wk-track .wk-item{height:300px}.wk-track{animation-duration:45s}}
 @media (prefers-reduced-motion:reduce){.wk-marquee{overflow-x:auto}.wk-track{animation:none}}
 @media (min-width:1920px){.wk-track .wk-item{height:520px}}
+
+/* ================= no reveal animations ================= */
+.banner-bg,.banner-copy,.banner-form,.banner .crumbs,.banner .lbl,.banner .lead,.banner .btns,.banner-trust,.phero-card,.quick{animation:none!important}
+.banner-bg img{transform:none}
+.rv,.slide,.pop,.ba-tabs{opacity:1!important;transform:none!important}
+.wipe{clip-path:none!important}
+.split .wi{transform:none!important}
+/* gold headline shimmer without word splitting */
+.banner .accent,.stack-head .accent,.fx-dark .accent{background:linear-gradient(100deg,#f9c14a 0%,#fbd36e 30%,#fff4cf 50%,#fbd36e 70%,#f6a92c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldsweep 5s 1.4s ease-in-out infinite}
+.fx-light .accent,.bx-sec .accent{animation:goldsweep 5s 1.4s ease-in-out infinite}
+/* workmanship gallery: right to left */
+@keyframes wkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* quote section on dark */
+.fx-quote .fx-chips li{background:#1f1f1f;border-color:#333;color:#fff}
+.fx-quote .fx-note{color:rgba(255,255,255,.7)}
+.fx-quote .fx-note a{color:#fff}
+.fx-quote .fx-form{border-color:#2f2f2f;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+
+/* FAQ: map left, questions right */
+.faq-map{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,3vw,40px);align-items:start}
+.map-card{position:sticky;top:calc(var(--hdr) + 30px);border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);padding:12px;box-shadow:0 30px 70px -30px rgba(18,18,18,.25)}
+.map-card iframe{display:block;width:100%;height:clamp(380px,38vw,520px);border:0;border-radius:20px;filter:grayscale(.2) contrast(1.05)}
+.map-info{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 10px 6px}
+.map-info strong{font-family:var(--f-h);font-size:1.1rem;flex:1}
+.map-info a{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-h);font-weight:800;color:var(--ink);text-decoration:none}
+.map-info a .i{color:var(--gold-ink)}
+.map-info a:hover{color:var(--gold-ink)}
+.faq-map .fx-faq{max-width:none}
+.fx-btns-l{justify-content:flex-start}
+@media (max-width:900px){.faq-map{grid-template-columns:1fr}.map-card{position:static}.fx-btns-l{justify-content:center}}
+
+/* back to top: circular scroll-progress button */
+.totop{position:fixed;right:24px;bottom:24px;z-index:70;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--char);color:var(--timber);
+  box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s,background .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:#000}
+.totop-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop-ring circle{fill:none;stroke-width:3;stroke:rgba(255,255,255,.12)}
+.totop-ring .totop-p{stroke:var(--timber);stroke-linecap:round;stroke-dasharray:144.5;stroke-dashoffset:144.5;transition:stroke-dashoffset .1s linear}
+.totop-i{width:22px;height:22px;transform:rotate(90deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.totop:hover .totop-i{transform:rotate(90deg) translateX(-3px)}
+.progress{display:none!important}
+@media (max-width:1020px){.totop{bottom:86px;right:16px;width:50px;height:50px}}
+.fx-dark .form-card{color:var(--ink)}
+.fx-dark .form-card p{color:var(--muted)}
+.site-footer{margin-top:0;border-top:1px solid #222}
+.foot-base{padding-right:80px}
+@media (max-width:1020px){.foot-base{padding-right:0}}
+.site-footer{background:#0b0b0b}
+@media (max-width:640px){.map-card iframe{height:280px}}
