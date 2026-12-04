@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "7"
+VER = "8"
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -369,6 +369,36 @@ def services_index(title="Carpentry and maintenance, start to finish", intro="Fo
   <div class="wrap">{strip_cta("Not sure which one it is?", "Describe the job and add a photo. Ali will work out what it needs and quote it.")}</div>
 </section>'''
 
+TAGS = {"decks": "Outdoor living", "pergolas": "Outdoor living", "doors-and-frames": "Doors", "interior-fit-outs": "Interiors",
+        "repairs-and-installations": "Repairs", "property-maintenance": "Property care", "handyman": "Odd jobs", "commercial-carpentry": "Commercial"}
+
+def services_stack():
+    cards = ""
+    for i, s in enumerate(SERVICES, 1):
+        ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in s["included"][:4])
+        tone = "light" if i % 2 else "dark"
+        cards += f'''<li class="stk stk-{tone}" style="--i:{i}">
+  <div class="stk-copy">
+    <div class="stk-top"><span class="stk-n">0{i}</span><span class="stk-tag">{TAGS[s["slug"]]}</span></div>
+    <h3 class="stk-h">{s["name"]}</h3>
+    <p class="stk-p">{s["intro"]}</p>
+    <ul class="stk-list">{ticks}</ul>
+    <div class="stk-btns"><a class="btn btn-primary" href="/{s["slug"]}/">Learn More {ic("arrow")}</a>{btn_quote(job=s["key"], cls="stk-link")}</div>
+  </div>
+  <figure class="stk-img">{img(s["hero"][0], s["hero"][1], 1600, 1067)}</figure>
+</li>'''
+    return f'''<section class="stack-sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <header class="stack-head">
+      {label("Residential and commercial carpentry, Melbourne")}
+      <h2 class="h-xl" id="svc-h">Carpentry and maintenance, <span class="accent">start to finish.</span></h2>
+      <p>For homes, rentals, shops and offices across Melbourne. Pick a service to see what is involved, or send the lot through for a free quote.</p>
+    </header>
+    <ol class="stack">{cards}</ol>
+    {strip_cta("Not sure which one it is?", "Describe the job and add a photo. Ali will work out what it needs and quote it.", True)}
+  </div>
+</section>'''
+
 def strip_cta(title, text, dark=False):
     return f'''<div class="strip{' strip-dark' if dark else ''}">
   <div class="strip-t"><h3>{title}</h3><p>{text}</p></div>
@@ -504,7 +534,7 @@ def build_home():
         "Decks, pergolas, doors and frames, interior fit-outs, repairs and maintenance for homes and businesses across Melbourne. Quotes are free.",
         None, ("/img/deck-shadesail.webp", "Timber deck built beside a weatherboard home"), quick=True, home=True)}
 {trust()}
-{services_index()}
+{services_stack()}
 {before_after()}
 {about_block()}
 {how_it_works()}

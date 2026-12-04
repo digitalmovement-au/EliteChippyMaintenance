@@ -415,7 +415,7 @@
       })(el);
       el.classList.add("split");
     }
-    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl");
+    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl, .stack-head .h-xl");
     heads.forEach(split);
     // banner headline plays on load
     $$(".banner h1, .phero-plain h1").forEach(function (h) { requestAnimationFrame(function () { setTimeout(function () { h.classList.add("in"); }, 120); }); });
@@ -479,6 +479,26 @@
         s.style.setProperty("--sx", (e.clientX - r.left) + "px"); s.style.setProperty("--sy", (e.clientY - r.top) + "px");
       });
     });
+  })();
+
+  /* ---------- stacking service cards: covered cards shrink and dim ---------- */
+  (function () {
+    var cards = $$(".stk"); if (!cards.length || reduce) return;
+    var raf = false;
+    function upd() {
+      raf = false;
+      var mobile = innerWidth <= 640;
+      cards.forEach(function (c, i) {
+        var next = cards[i + 1];
+        if (!next || mobile) { c.style.transform = ""; c.style.filter = ""; return; }
+        var top = parseFloat(getComputedStyle(c).top) || 0, h = c.offsetHeight;
+        var p = (top + h - next.getBoundingClientRect().top) / h; p = Math.max(0, Math.min(1, p));
+        c.style.transform = "scale(" + (1 - p * 0.06) + ")";
+        c.style.filter = "brightness(" + (1 - p * 0.35) + ")";
+      });
+    }
+    window.addEventListener("scroll", function () { if (!raf) { raf = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener("resize", upd); upd();
   })();
 
   onScroll();
