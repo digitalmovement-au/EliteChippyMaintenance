@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "24"
+VER = "25"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -782,24 +782,17 @@ def build_about():
 def build_contact():
     short = ["Deck", "Pergola", "Doors or frames", "Interior fit-out", "Repairs or installs", "General maintenance", "Handyman jobs", "Commercial work", "Something else"]
     jobs = "".join(f'<label class="chip"><input type="radio" name="job" value="{l}" required><span>{l}</span></label>' for l in short)
-    ways = [("doc", "Free quote", "Answer a few quick questions and add photos. It goes straight to Ali.", btn_quote()),
-            ("phone", "Call Ali", "Talk the job through with Ali directly. Call or text any time.", f'<a class="btn btn-dark" href="{TEL}">{ic("phone")} Call {PH}</a>'),
-            ("cal", "Book a time", "Pick a day and a time of day that suit you. Ali will confirm it.", f'<a class="btn btn-line" href="#book">{ic("cal")} Book a Time</a>')]
-    wcards = "".join(f'<li class="way"><span class="way-ic">{ic(i)}</span><h2 class="h-md">{t}</h2><p>{d}</p>{b}</li>' for i, t, d, b in ways)
     details = [("phone", "Call or text", f'<a href="{TEL}">{PH}</a>'), ("mail", "Email", f'<a href="mailto:{SITE["email"]}">{EMAIL_WBR}</a>'),
                ("pin", "Service area", SITE["area"]), ("fb", "Facebook", f'<a href="{SITE["facebook"]}" target="_blank" rel="noopener">Elite Chippy &amp; Maintenance</a>')]
     dl = "".join(f'<li>{ic(i)}<div><span>{l}</span><strong>{v}</strong></div></li>' for i, l, v in details)
-    body = f'''{hero_plain("Contact", "Get a free quote, book a time or ask for a callback", "Three ways to get the job started. Pick whichever suits you.", [("Home", "/"), ("Contact", None)])}
-<section class="sec pt0" aria-label="Ways to contact Ali">
-  <div class="wrap"><ul class="ways">{wcards}</ul><ul class="details">{dl}</ul></div>
-</section>
-<section class="sec sec-beige" id="book" aria-labelledby="book-h">
-  <div class="wrap qs">
-    <div class="qs-intro">
-      {label("Book a time")}
-      <h2 class="h-lg" id="book-h">Pick a day that suits</h2>
-      <p class="muted">Choose the job, a day and a time of day. Ali will confirm the time with you.</p>
-      <p class="muted">Rather send the details first? <a class="link" href="#quote">Get a free quote</a>.</p>
+    body = f'''<section class="fx fx-light bk-sec" id="book" aria-labelledby="book-h">
+  <div class="wrap bk-grid">
+    <div class="bk-copy">
+      {crumbs([("Home", "/"), ("Contact", None)])}
+      {label("Book a Time")}
+      <h1 class="h-xl" id="book-h">Book a Time <span class="accent">with Ali.</span></h1>
+      <p class="bk-lead">Choose the job, a day and a time of day. Ali will confirm the time with you.</p>
+      <ul class="details bk-details">{dl}</ul>
     </div>
     <form class="bkf form-card" id="book-form" data-form="booking" novalidate>
       <input type="hidden" name="form_type" value="Booking request">
@@ -820,13 +813,6 @@ def build_contact():
       <p class="qf-small">Ali will confirm the time with you. Prefer to talk? Call <a href="{TEL}">{PH}</a>.</p>
       <div class="form-msg" role="status" aria-live="polite"></div>
     </form>
-  </div>
-</section>
-{quote_section("What do you need a quote for?", tone="light")}
-<section class="sec sec-beige" id="callback" aria-labelledby="cb-h">
-  <div class="wrap qs">
-    <div class="qs-intro">{label("Callback")}<h2 class="h-lg" id="cb-h">Rather talk it through?</h2><p class="muted">Leave your name and number and Ali will call you back.</p>{call_line()}</div>
-    <div class="form-card">{callback_form("callback-form")}</div>
   </div>
 </section>'''
     return page("/contact/", "Contact and free quotes | Elite Chippy & Maintenance Melbourne",
