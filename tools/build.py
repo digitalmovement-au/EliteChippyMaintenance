@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "9"
+VER = "10"
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -348,8 +348,8 @@ def trust():
              ("home", "Residential and commercial", "Homes, rentals, shops and offices"),
              ("tag", "Free quotes", "Send a few photos and get a price"),
              ("pin", "Across Melbourne", "Inner, north, east, south-east, bayside and west")]
-    li = "".join(f'<li>{ic(i)}<strong>{t}</strong><span>{d}</span></li>' for i, t, d in items)
-    return f'<section class="trust" aria-label="Why Elite Chippy"><div class="wrap"><ul class="trust-list">{li}</ul></div></section>'
+    li = "".join(f'<li class="tb-item"><span class="tb-ic">{ic(i)}</span><span class="tb-t"><strong>{t}</strong><span>{d}</span></span></li>' for i, t, d in items)
+    return f'<section class="tbar" aria-label="Why Elite Chippy"><div class="wrap"><ul class="tb">{li}</ul></div></section>'
 
 def services_index(title="Carpentry and maintenance, start to finish", intro="For homes, rentals, shops and offices across Melbourne. Pick a service to see what is involved, or send the lot through for a free quote.", eb="Residential and commercial carpentry, Melbourne", h_tag="h2"):
     rows = "".join(f'''<li><a class="sx-row" href="/{s["slug"]}/" data-img="{s["card"]}">

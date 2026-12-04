@@ -87,7 +87,7 @@
 
   /* ---------- reveal on scroll ---------- */
   if (!reduce && "IntersectionObserver" in window) {
-    var els = $$(".tiles>li,.benefits li,.four li,.area,.way,.rel li,.trust-list li,.ab-media,.mosaic figure,.svc-card");
+    var els = $$(".tiles>li,.benefits li,.four li,.area,.way,.rel li,.tb-item,.ab-media,.mosaic figure,.svc-card");
     var rio = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); rio.unobserve(x.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -422,7 +422,7 @@
 
     // 2. images wipe open; section headings rise; icons draw
     $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .ba").forEach(function (el) { el.classList.add("wipe"); });
-    $$(".trust-list .i, .way-ic .i, .ticks .i").forEach(function (el) { el.classList.add("draw"); });
+    $$(".tb-ic .i, .way-ic .i, .ticks .i").forEach(function (el) { el.classList.add("draw"); });
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });

@@ -848,3 +848,34 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .stk{min-height:min(640px,calc(100vh - var(--hdr) - 90px))}
   .wk-item{height:520px}
 }
+
+/* ================= trust bar: dark card overlapping the banner ================= */
+.tbar{position:relative;z-index:3;background:var(--char);
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px}
+.tb{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:-72px;background:linear-gradient(180deg,#1d1d1d,#151515);border:1px solid #2c2c2c;border-radius:22px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+.tb::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold-grad)}
+.tb-item{display:flex;align-items:center;gap:16px;padding:30px 28px;position:relative;transition:background .3s}
+.tb-item+.tb-item::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:1px;background:linear-gradient(transparent,#3a3a3a,transparent)}
+.tb-item:hover{background:rgba(249,193,74,.05)}
+.tb-ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--gold-grad);color:#120d03;
+  box-shadow:0 10px 24px -10px rgba(226,180,83,.7),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tb-item:hover .tb-ic{transform:translateY(-3px) rotate(-6deg)}
+.tb-ic .i{width:26px;height:26px;stroke-width:2}
+.tb-t strong{display:block;font-family:var(--f-h);font-weight:750;font-size:1.08rem;letter-spacing:-.01em;color:#fff;line-height:1.25;margin-bottom:3px}
+.tb-t span{display:block;font-size:.9rem;line-height:1.45;color:rgba(255,255,255,.62)}
+.tbar + .stack-sec{padding-top:clamp(64px,7vw,96px)}
+.tbar + .stack-sec::before{top:-60px}
+@media (max-width:1100px){
+  .tb{grid-template-columns:1fr 1fr}
+  .tb-item:nth-child(3)::before{display:none}
+  .tb-item:nth-child(n+3){border-top:1px solid #2a2a2a}
+}
+@media (max-width:640px){
+  .tb{grid-template-columns:1fr;margin-top:-40px}
+  .tb-item{padding:20px 22px}
+  .tb-item::before{display:none}
+  .tb-item+.tb-item{border-top:1px solid #2a2a2a}
+}
+.banner-home{padding-bottom:calc(clamp(56px,7vw,96px) + 56px)}
+@media (max-width:1020px){.banner-home{padding-bottom:88px}}
