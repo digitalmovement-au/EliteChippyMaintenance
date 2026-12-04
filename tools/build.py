@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "22"
+VER = "23"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -69,6 +69,7 @@ ICONS = {
  "home": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
  "tag": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
  "drag": '<path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>',
+ "hand": '<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V9a2 2 0 0 1 4 0v2"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.4-2.6L4 16a2 2 0 0 1 3-2.6l2 2"/>',
  "ruler": '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
 }
 def ic(name, cls="i"):
@@ -106,6 +107,7 @@ def quote_form(fid, preset=""):
   <ol class="qf-progress" aria-hidden="true"><li class="on">Job</li><li>Details</li><li>Photos</li><li>You</li></ol>
   <fieldset class="qf-step" data-step="1">
     <legend class="qf-legend">What is the job?</legend>
+    <p class="pick-hint" aria-hidden="true"><span class="ph-hand">{ic("hand")}</span>Tap one to get started<span class="ph-arrow">{ic("chev")}</span></p>
     <div class="picks">{picks}</div>
   </fieldset>
   <fieldset class="qf-step" data-step="2" hidden>
