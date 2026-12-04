@@ -1259,3 +1259,4 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .bk-sec .bkf{border-radius:28px;position:relative;overflow:hidden;padding-top:clamp(32px,3.4vw,44px)}
 .bk-sec .bkf::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--gold-grad)}
 @media (max-width:1020px){.bk-grid{grid-template-columns:1fr}.bk-copy{position:static}}
+.site-footer .foot-h::before{display:none}
