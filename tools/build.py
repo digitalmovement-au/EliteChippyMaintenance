@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "15"
+VER = "16"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -549,6 +549,72 @@ def faq_block(title, items, intro="Anything else, ask Ali directly.", idp="faq",
   </div>
 </section>'''
 
+# ---------------- homepage "fx" sections: same feel as services / before-after ----------------
+def fx_head(lbl, title, text, hid):
+    return f'<header class="fx-head">{label(lbl)}<h2 class="h-xl" id="{hid}">{title}</h2><p>{text}</p></header>'
+
+def about_fx():
+    cards = "".join(f'<li class="fx-card"><span class="stk-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
+    return f'''<section class="fx fx-dark" aria-labelledby="about-h">
+  <div class="wrap">
+    {fx_head("About Elite Chippy &amp; Maintenance", 'Ali, Qualified Carpenter <span class="accent">in Melbourne.</span>',
+      "Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.", "about-h")}
+    <figure class="fx-photo">{img("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil", 1600, 1067)}
+      <figcaption><span class="stk-tag">Talk to Ali</span><a href="{TEL}">{PH}</a></figcaption></figure>
+    <ul class="fx-cards">{cards}</ul>
+    <div class="fx-btns">{btn_quote()}<a class="btn btn-light" href="/about/">More About Ali {ic("arrow")}</a></div>
+  </div>
+</section>'''
+
+def how_fx():
+    steps = "".join(f'<li class="step fx-step"><span class="step-dot"></span><span class="stk-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOW, 1))
+    return f'''<section class="fx fx-light how" aria-labelledby="how-h">
+  <div class="wrap">
+    {fx_head("How It Works", 'Measure Twice, <span class="accent">Cut Once.</span>', "From the first message to the finished job, here is how Ali works.", "how-h")}
+    <div class="fx-steps-wrap"><div class="ruler" aria-hidden="true"><div class="ruler-fill"></div></div><ol class="steps fx-steps">{steps}</ol></div>
+    <div class="fx-btns">{btn_quote()}</div>
+  </div>
+</section>'''
+
+def work_fx():
+    items = [("/img/jobs/entry-wall-after.webp", "New wall, frame and door by Ali", 552, 766, "Ali's job", "New wall, frame and door"),
+             ("/img/deck-shadesail-800.webp", "Timber deck", 800, 532, "", "Decks"),
+             ("/img/fitout-joinery-800.webp", "Built-in joinery", 800, 1000, "", "Interior fit-outs"),
+             ("/img/jobs/skirting-repair-after.webp", "Skirting repair by Ali", 724, 728, "Ali's job", "Wall and skirting repair"),
+             ("/img/pergola-beams-800.webp", "Pergola beams", 800, 546, "", "Pergolas"),
+             ("/img/door-install-800.webp", "Door installation", 800, 533, "", "Doors and frames"),
+             ("/img/office-fitout-800.webp", "Office fit-out", 800, 533, "", "Commercial carpentry")]
+    li = "".join(f'<li class="wk-item">{img(s, a, w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
+    return f'''<section class="fx fx-dark" aria-labelledby="work-h">
+  <div class="wrap">{fx_head("Workmanship", 'The Kind of Work <span class="accent">Ali Does.</span>', "Decks, pergolas, doors, fit-outs and repairs. Photos marked Ali's job are his own; the others are for illustration.", "work-h")}</div>
+  <ul class="wk" tabindex="0" aria-label="Photo gallery">{li}</ul>
+  <div class="wrap fx-btns"><button class="circ" data-scroll="-1" aria-label="Scroll back">{ic("arrow-l")}</button><button class="circ" data-scroll="1" aria-label="Scroll forward">{ic("arrow")}</button></div>
+</section>'''
+
+def quote_fx():
+    chips = "".join(f'<li>{ic("check")}{t}</li>' for t in ["Free, no-obligation quote", "Add up to 5 photos", "Goes straight to Ali"])
+    return f'''<section class="fx fx-light" id="quote" aria-labelledby="quote-h">
+  <div class="wrap">
+    {fx_head("Free Quote", 'What Is <span class="accent">the Job?</span>', "Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.", "quote-h")}
+    <ul class="fx-chips">{chips}</ul>
+    <div class="form-card fx-form">{quote_form("quote-form")}</div>
+    <p class="fx-note">Rather talk it through? Call Ali on <a href="{TEL}">{PH}</a>.</p>
+  </div>
+</section>'''
+
+def faq_fx(items, idp="home-faq"):
+    qs = "".join(f'''<div class="faq-item">
+  <h3><button class="faq-q" aria-expanded="false" aria-controls="{idp}-{i}" id="{idp}-q{i}">{q}<span class="faq-ic">{ic("plus")}</span></button></h3>
+  <div class="faq-a" id="{idp}-{i}" role="region" aria-labelledby="{idp}-q{i}" hidden><p>{a}</p></div>
+</div>''' for i, (q, a) in enumerate(items))
+    return f'''<section class="fx fx-dark" aria-labelledby="{idp}-h">
+  <div class="wrap">
+    {fx_head("Questions", 'Good <span class="accent">to Know.</span>', "Anything else, ask Ali directly.", idp + "-h")}
+    <div class="faq-list fx-faq">{qs}</div>
+    <div class="fx-btns">{btn_quote()}</div>
+  </div>
+</section>'''
+
 def cta_final():
     return f'''<section class="cta">
   <div class="wrap cta-in">
@@ -581,11 +647,11 @@ def build_home():
 {trust()}
 {services_stack()}
 {before_after()}
-{about_block()}
-{how_it_works()}
-{workmanship()}
-{quote_section("What is the job?", n="06")}
-{faq_block("Good to know", HOME_FAQS, idp="home-faq", n="07")}
+{about_fx()}
+{how_fx()}
+{work_fx()}
+{quote_fx()}
+{faq_fx(HOME_FAQS)}
 {cta_final()}'''
     return page("/", "Carpenter Melbourne | Elite Chippy & Maintenance",
                 "Qualified carpenter for decks, pergolas, doors and frames, fit-outs, repairs and maintenance across Melbourne. Residential and commercial. Get a free quote from Ali.",

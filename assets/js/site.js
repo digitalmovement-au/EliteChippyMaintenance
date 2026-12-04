@@ -415,22 +415,26 @@
       })(el);
       el.classList.add("split");
     }
-    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl, .stack-head .h-xl, .bx-head .h-xl");
+    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl, .stack-head .h-xl, .bx-head .h-xl, .fx-head .h-xl");
     heads.forEach(split);
     // banner headline plays on load
     $$(".banner h1, .phero-plain h1").forEach(function (h) { requestAnimationFrame(function () { setTimeout(function () { h.classList.add("in"); }, 120); }); });
 
     // 2. images wipe open; section headings rise; icons draw
-    $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .bx-slider").forEach(function (el) { el.classList.add("wipe"); });
-    $$(".tb-ic .i, .way-ic .i, .ticks .i").forEach(function (el) { el.classList.add("draw"); });
+    $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .bx-slider, .fx-photo").forEach(function (el) { el.classList.add("wipe"); });
+    $$(".tb-ic .i, .way-ic .i, .ticks .i, .fx-chips .i").forEach(function (el) { el.classList.add("draw"); });
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
     // a fully clipped element never "intersects", so watch the wrapper instead
     var wio = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.__wipe.classList.add("in"); wio.unobserve(x.target); } });
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        x.target.__wipes.forEach(function (w, k) { setTimeout(function () { w.classList.add("in"); }, k * 90); });
+        wio.unobserve(x.target);
+      });
     }, { rootMargin: "0px 0px -8% 0px" });
-    $$(".wipe").forEach(function (el) { var p = el.parentNode; p.__wipe = el; wio.observe(p); });
+    $$(".wipe").forEach(function (el) { var p = el.parentNode; if (!p.__wipes) { p.__wipes = []; wio.observe(p); } p.__wipes.push(el); });
     $$(".split, .draw, .sx-list li, .ba-tabs, .faq-item, .cta-in, .strip, .qb").forEach(function (el) {
       if (el.matches(".banner h1, .phero-plain h1")) return;
       if (el.matches(".sx-list li, .faq-item")) { el.classList.add("slide"); el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) * 60) + "ms"; }
@@ -472,7 +476,7 @@
       c.addEventListener("mouseleave", function () { c.style.transform = ""; });
     });
     // 6. gold spotlight following the cursor on dark sections
-    $$(".sec-dark, .banner").forEach(function (s) {
+    $$(".sec-dark, .banner, .fx-dark, .stack-sec").forEach(function (s) {
       s.classList.add("spot");
       s.addEventListener("mousemove", function (e) {
         var r = s.getBoundingClientRect();
