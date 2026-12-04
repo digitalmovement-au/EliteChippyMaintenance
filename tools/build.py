@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "25"
+VER = "26"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -555,7 +555,7 @@ def faq_block(title, items, intro="Anything else, ask Ali directly.", idp="faq",
 def fx_head(lbl, title, text, hid):
     return f'<header class="fx-head">{label(lbl)}<h2 class="h-xl" id="{hid}">{title}</h2><p>{text}</p></header>'
 
-def about_fx():
+def about_fx(lbl="About Elite Chippy &amp; Maintenance", title='Ali, Qualified Carpenter <span class="accent">in Melbourne.</span>', text="Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses."):
     panels = [("Qualified Carpenter", FOUR[0][1], "/img/pencil-mark.webp", "Marking a cut line on timber", "/about/", "More About Ali", ""),
               ("Free Quotes", FOUR[1][1], "/img/tools-flatlay.webp", "Carpentry tools laid out", "/contact/#quote", "Get Free Quote", "quote"),
               ("Homes and Businesses", FOUR[2][1], "/img/office-fitout.webp", "Office fit-out", "/services/", "See Services", ""),
@@ -569,8 +569,7 @@ def about_fx():
   <span class="pnl-more"><span class="pnl-d">{d}</span><span class="pnl-cta">{cta} {ic("arrow")}</span></span></span></a></li>'''
     return f'''<section class="fx fx-dark ab-sec" aria-labelledby="about-h">
   <div class="wrap">
-    {fx_head("About Elite Chippy &amp; Maintenance", 'Ali, Qualified Carpenter <span class="accent">in Melbourne.</span>',
-      "Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.", "about-h")}
+    {fx_head(lbl, title, text, "about-h")}
   </div>
   <ul class="pnls">{li}</ul>
 </section>'''
@@ -623,14 +622,14 @@ def quote_fx():
   </div>
 </section>'''
 
-def faq_fx(items, idp="home-faq"):
+def faq_fx(items, idp="home-faq", title='Good <span class="accent">to Know.</span>', intro="Anything else, ask Ali directly."):
     qs = "".join(f'''<div class="faq-item">
   <h3><button class="faq-q" aria-expanded="false" aria-controls="{idp}-{i}" id="{idp}-q{i}">{q}<span class="faq-ic">{ic("plus")}</span></button></h3>
   <div class="faq-a" id="{idp}-{i}" role="region" aria-labelledby="{idp}-q{i}" hidden><p>{a}</p></div>
 </div>''' for i, (q, a) in enumerate(items))
     return f'''<section class="fx fx-light" aria-labelledby="{idp}-h">
   <div class="wrap">
-    {fx_head("Questions", 'Good <span class="accent">to Know.</span>', "Anything else, ask Ali directly.", idp + "-h")}
+    {fx_head("Questions", title, intro, idp + "-h")}
     <div class="faq-map">
       <div class="map-card">
         <iframe title="Map of Melbourne, the area Elite Chippy &amp; Maintenance services" src="https://www.google.com/maps?q=Melbourne%20VIC%20Australia&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -638,6 +637,73 @@ def faq_fx(items, idp="home-faq"):
       </div>
       <div><div class="faq-list fx-faq">{qs}</div><div class="fx-btns fx-btns-l">{btn_quote()}</div></div>
     </div>
+  </div>
+</section>'''
+
+def accent_last(t, n=2):
+    w = t.split(" ")
+    if len(w) <= n: return f'<span class="accent">{t}.</span>'
+    return " ".join(w[:-n]) + ' <span class="accent">' + " ".join(w[-n:]) + '.</span>'
+
+def svc_grid_fx(exclude=None, lbl="Also from Elite Chippy", title='More Carpentry <span class="accent">Services.</span>', text="Carpentry, repairs and maintenance for homes, rentals, shops and offices across Melbourne."):
+    cards = ""
+    for i, s in enumerate(SERVICES, 1):
+        if s["slug"] == exclude: continue
+        cards += f'''<li><a class="sg" href="/{s["slug"]}/">
+  <span class="sg-img">{img(s["card"], s["name"] + " in Melbourne", 800, 533)}<span class="stk-tag">{TAGS[s["slug"]]}</span></span>
+  <span class="sg-b"><span class="stk-n">0{i}</span><span class="sg-t">{s["name"]}</span><span class="sg-s">{s["short"]}</span><span class="sg-more">Learn More {ic("arrow")}</span></span></a></li>'''
+    return f'''<section class="fx fx-dark" aria-labelledby="sg-h">
+  <div class="wrap">
+    {fx_head(lbl, title, text, "sg-h")}
+    <ul class="sg-grid">{cards}</ul>
+  </div>
+</section>'''
+
+def benefits_fx(lbl="Why Ali", title='Four Things That <span class="accent">Do Not Change.</span>'):
+    cards = "".join(f'<li class="fx-card"><span class="stk-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
+    return f'''<section class="fx fx-dark" aria-labelledby="ben-h">
+  <div class="wrap">
+    {fx_head(lbl, title, "What you can count on, whatever the size of the job.", "ben-h")}
+    <ul class="fx-cards">{cards}</ul>
+    <div class="fx-btns">{btn_quote()}</div>
+  </div>
+</section>'''
+
+def included_fx(s):
+    g = s["gallery"]
+    ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in s["included"])
+    paras = "".join(f"<p>{p}</p>" for p in s["paras"])
+    return f'''<section class="fx fx-light" aria-labelledby="inc-h">
+  <div class="wrap">
+    {fx_head("What Is Included", accent_last(s["h2"]), s["intro"], "inc-h")}
+    <div class="inc-grid">
+      <div class="inc-card">
+        <div class="stk-top"><span class="stk-tag">{TAGS[s["slug"]]}</span></div>
+        <h3>{s["name"]}: What Ali Does</h3>
+        <ul class="stk-list">{ticks}</ul>
+        <div class="prose">{paras}</div>
+        <div class="stk-btns">{btn_quote(job=s["key"])}<a class="stk-link" href="/contact/#book">{ic("cal")} Book a Time</a></div>
+      </div>
+      <div class="inc-photos">
+        <figure class="ip-a">{img(g[0][0], g[0][1])}</figure>
+        <figure class="ip-b">{img(g[1][0], g[1][1])}</figure>
+        <figure class="ip-c">{img(g[2][0], g[2][1])}</figure>
+        <p class="ip-note">Photos are for illustration. Ali's own job photos will replace them.</p>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+def areas_fx():
+    cards = "".join(f'''<li class="ar"><div class="stk-top"><span class="stk-n">0{i}</span><span class="stk-tag">{ic("pin")} Melbourne</span></div>
+<h2 class="ar-h">{n}</h2><p>{d}</p>
+<ul class="ar-subs">{"".join(f"<li>{x.strip()}</li>" for x in sub.split(","))}<li>And surrounds</li></ul>
+{btn_quote(cls="btn btn-primary btn-sm")}</li>''' for i, (n, d, sub) in enumerate(AREAS, 1))
+    return f'''<section class="fx fx-light" aria-labelledby="ar-h">
+  <div class="wrap">
+    {fx_head("Service Areas", 'Carpentry <span class="accent">Across Melbourne.</span>', "Ali works across Melbourne, residential and commercial. Not sure if your suburb is covered? Call Ali and ask.", "ar-h")}
+    <ul class="ar-grid">{cards}</ul>
+    <p class="fx-note">Outside these areas? Ask anyway. Call Ali on <a href="{TEL}">{PH}</a>.</p>
   </div>
 </section>'''
 
@@ -685,11 +751,10 @@ def build_home():
 def build_services():
     body = f'''{hero_page("Residential and commercial", "Carpentry services across Melbourne",
         "Everything from a sticking door to a new deck and pergola, done by a qualified carpenter. Pick a service to see what is involved, or send the job for a free quote.",
-        [("Home", "/"), ("Services", None)], ("/img/deck-verandah.webp", "Covered timber deck and verandah"), quick=True)}
-<section class="sec" aria-label="Services"><div class="wrap">{service_tiles()}
-  {strip_cta("Got a few jobs at once?", "Put them all in one request. Ali will quote the lot together.")}</div></section>
-{how_it_works("")}
-{quote_section("What do you need a quote for?")}'''
+        [("Home", "/"), ("Services", None)], ("/img/deck-verandah.webp", "Covered timber deck and verandah"))}
+{services_stack()}
+{how_fx()}
+{quote_fx()}'''
     return page("/services/", "Carpentry services Melbourne | Elite Chippy & Maintenance",
                 "Decks, pergolas, doors and frames, interior fit-outs, repairs, maintenance, handyman and commercial carpentry across Melbourne. Get a free quote from Ali.",
                 "services", body, [crumb_schema([("Home", "/", ""), ("Services", "/services/", "")])])
@@ -701,52 +766,11 @@ def build_service(s):
     paras = "".join(f"<p>{p}</p>" for p in s["paras"])
     benefits = "".join(f'<li><span class="f-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
     body = f'''{hero_page(s["eyebrow"], s["h1"], s["intro"], [("Home", "/"), ("Services", "/services/"), (s["name"], None)], s["hero"], job=s["key"])}
-<section class="sec" aria-labelledby="inc-h">
-  <div class="wrap svc">
-    <div class="svc-copy">
-      {label("What is included")}
-      <h2 class="h-lg" id="inc-h">{s["h2"]}</h2>
-      <div class="prose">{paras}</div>
-      <div class="btns">{btn_quote(job=s["key"])}</div>
-    </div>
-    <div class="svc-card">
-      <h3>{s["name"]}: what Ali does</h3>
-      <ul class="inc">{inc}</ul>
-      <div class="svc-card-foot"><a href="/contact/#book">{ic("cal")} Book a Time</a><a href="{TEL}">{ic("phone")} {PH}</a></div>
-    </div>
-  </div>
-</section>
-<section class="sec pt0" aria-label="Photos">
-  <div class="wrap">
-    <div class="mosaic">
-      <figure class="m-a">{img(g[0][0], g[0][1])}</figure>
-      <figure class="m-b">{img(g[1][0], g[1][1])}</figure>
-      <figure class="m-c">{img(g[2][0], g[2][1])}</figure>
-      <div class="m-d"><p>Photos are for illustration. Ali's own job photos will replace them.</p><a class="link-arrow" href="/#before-after">See Ali's Before and After {ic("arrow")}</a></div>
-    </div>
-  </div>
-</section>
-<section class="sec sec-dark" aria-labelledby="ben-h">
-  <div class="wrap">
-    <div class="how-head">{label("Why Ali")}<h2 class="h-lg" id="ben-h">Four things that do not change</h2></div>
-    <ol class="benefits">{benefits}</ol>
-  </div>
-</section>
-<section class="quote-band" aria-label="Free quote">
-  <div class="wrap qb">
-    <div>{label("Free quote")}<h2 class="h-md">Tell Ali about the job</h2><p>A few quick questions and a photo or two. It goes straight to Ali.</p></div>
-    <div class="btns">{btn_quote(job=s["key"], cls="btn btn-primary btn-lg")}</div>
-  </div>
-</section>
-{faq_block(s["faq_title"], s["faqs"], "Anything else, ask Ali directly.", "svc-faq")}
-<section class="sec sec-beige" aria-labelledby="more-h">
-  <div class="wrap">
-    {label("Also from Elite Chippy")}
-    <h2 class="h-lg" id="more-h">More carpentry services</h2>
-    {related(s["slug"])}
-    {strip_cta("Ready to get it quoted?", "Send the details now, or ask Ali to call you back.")}
-  </div>
-</section>'''
+{included_fx(s)}
+{benefits_fx()}
+{faq_fx(s["faqs"], "svc-faq", accent_last(s["faq_title"]), "Anything else, ask Ali directly.")}
+{svc_grid_fx(s["slug"])}
+{quote_fx()}'''
     svc_schema = {"@type": "Service", "name": s["name"], "serviceType": s["name"], "url": D + path,
                   "description": s["meta"], "provider": {"@id": D + "/#business"}, "areaServed": {"@type": "City", "name": "Melbourne"}}
     return page(path, s["title"], s["meta"], "services", body,
@@ -759,22 +783,10 @@ def build_about():
     body = f'''{hero_page("About Elite Chippy &amp; Maintenance", "Ali, qualified carpenter in Melbourne",
         "Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.",
         [("Home", "/"), ("About Ali", None)], ("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil"))}
-<section class="sec" aria-labelledby="four-h">
-  <div class="wrap">
-    <div class="how-head">{label("What you can count on")}<h2 class="h-lg" id="four-h">Four things that do not change</h2></div>
-    <ol class="benefits light">{four}</ol>
-    {strip_cta("Talk to Ali about your job.", "Send it through for a free quote, or ask for a callback.")}
-  </div>
-</section>
-{how_it_works("")}
-<section class="sec sec-beige" aria-labelledby="does-h">
-  <div class="wrap two">
-    <div>{label("What Ali does")}<h2 class="h-lg" id="does-h">Carpentry, repairs and maintenance</h2>
-      <p class="statement">Residential and commercial work across Melbourne.</p>
-      <a class="btn btn-dark" href="{SITE["facebook"]}" target="_blank" rel="noopener">{ic("fb")} Follow on Facebook</a></div>
-    <ul class="links">{links}</ul>
-  </div>
-</section>'''
+{about_fx("What You Can Count On", 'Four Things That <span class="accent">Do Not Change.</span>', "Residential and commercial carpentry, repairs and maintenance across Melbourne.")}
+{how_fx()}
+{svc_grid_fx(None, "What Ali Does", 'Carpentry, Repairs <span class="accent">and Maintenance.</span>', "Residential and commercial work across Melbourne.")}
+{quote_fx()}'''
     return page("/about/", "About Ali, qualified carpenter Melbourne | Elite Chippy",
                 "Elite Chippy & Maintenance is Ali, a qualified carpenter doing carpentry, repairs and property maintenance across Melbourne for homes and businesses.",
                 "about", body, [crumb_schema([("Home", "/", ""), ("About Ali", "/about/", "")])], og_img="/img/pencil-mark.webp")
@@ -827,17 +839,9 @@ def build_areas():
     body = f'''{hero_page("Service areas", "Carpenter across Melbourne",
         "Ali works across Melbourne, residential and commercial. Not sure if your suburb is covered? Call Ali and ask.",
         [("Home", "/"), ("Service areas", None)], ("/img/tools-flatlay.webp", "Carpentry tools laid out ready for a job"))}
-<section class="sec" aria-label="Areas">
-  <div class="wrap"><ul class="areas">{cards}</ul>
-  {strip_cta("Outside these areas?", "Ask anyway. Call Ali or send the job and he will let you know.")}</div>
-</section>
-<section class="sec sec-beige" aria-labelledby="sa-h">
-  <div class="wrap two">
-    <div>{label("Services across Melbourne")}<h2 class="h-lg" id="sa-h">What Ali does</h2>
-    <p class="statement">Carpentry, repairs and property maintenance for homes, rentals, shops and offices, wherever you are in Melbourne.</p></div>
-    <ul class="links">{links}</ul>
-  </div>
-</section>'''
+{areas_fx()}
+{svc_grid_fx(None, "Services Across Melbourne", 'What <span class="accent">Ali Does.</span>', "Carpentry, repairs and property maintenance for homes, rentals, shops and offices, wherever you are in Melbourne.")}
+{quote_fx()}'''
     return page("/service-areas/", "Carpenter across Melbourne | Elite Chippy & Maintenance",
                 "Elite Chippy & Maintenance does carpentry, repairs and property maintenance across Melbourne, for homes and businesses. Get a free quote or request a callback.",
                 "areas", body, [crumb_schema([("Home", "/", ""), ("Service areas", "/service-areas/", "")])])

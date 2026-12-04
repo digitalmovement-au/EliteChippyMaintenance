@@ -1260,3 +1260,52 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .bk-sec .bkf::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--gold-grad)}
 @media (max-width:1020px){.bk-grid{grid-template-columns:1fr}.bk-copy{position:static}}
 .site-footer .foot-h::before{display:none}
+
+/* ================= inner pages ================= */
+/* What is included */
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);align-items:stretch}
+.inc-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(28px,3vw,44px);box-shadow:0 30px 70px -30px rgba(18,18,18,.25);display:flex;flex-direction:column}
+.inc-card h3{font-size:clamp(1.4rem,2vw,1.75rem);letter-spacing:-.03em;margin:6px 0 18px}
+.inc-card .stk-list{margin-bottom:22px}
+.inc-card .prose p{font-size:1rem}
+.inc-card .stk-btns{margin-top:auto;padding-top:8px}
+.inc-card .stk-link{color:var(--gold-ink)}
+.inc-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr auto;gap:14px}
+.inc-photos figure{margin:0;border-radius:22px;overflow:hidden;background:var(--beige);min-height:180px}
+.inc-photos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.inc-photos figure:hover img{transform:scale(1.05)}
+.ip-a{grid-column:1/-1}
+.ip-note{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin:0;text-align:center}
+/* service cards grid (dark) */
+.sg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sg{display:flex;flex-direction:column;height:100%;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#212121,#171717);border:1px solid #2f2f2f;text-decoration:none;color:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.sg:hover{transform:translateY(-6px);border-color:rgba(249,193,74,.5)}
+.sg-img{position:relative;aspect-ratio:4/3;overflow:hidden;display:block}
+.sg-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.sg:hover .sg-img img{transform:scale(1.06)}
+.sg-img .stk-tag{position:absolute;left:14px;top:14px}
+.sg-b{display:flex;flex-direction:column;padding:20px 22px 22px;flex:1}
+.sg-b .stk-n{font-size:2.2rem;-webkit-text-stroke-color:var(--timber);margin-bottom:8px}
+.sg-t{font-family:var(--f-h);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}
+.sg-s{color:rgba(255,255,255,.7);font-size:.94rem;margin-bottom:16px}
+.sg-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-h);font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--timber)}
+.sg-more .i{transition:transform .3s}
+.sg:hover .sg-more .i{transform:translateX(4px)}
+/* service areas */
+.ar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ar{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 24px 50px -30px rgba(18,18,18,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ar:hover{transform:translateY(-6px)}
+.ar .stk-n{font-size:2.4rem;-webkit-text-stroke-color:var(--gold-ink)}
+.ar .stk-tag{display:inline-flex;align-items:center;gap:6px}
+.ar .stk-tag .i{width:14px;height:14px}
+.ar-h{font-size:1.45rem;letter-spacing:-.03em;margin:4px 0 8px}
+.ar>p{color:var(--muted);margin-bottom:14px}
+.ar-subs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.ar-subs li{font-size:.82rem;padding:5px 11px;border-radius:20px;background:var(--off);border:1px solid var(--line);font-weight:600}
+.ar .btn{margin-top:auto}
+@media (max-width:1100px){.sg-grid{grid-template-columns:repeat(2,1fr)}.ar-grid{grid-template-columns:1fr 1fr}.inc-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sg-grid,.ar-grid{grid-template-columns:1fr}.inc-photos{grid-template-rows:auto}.inc-photos figure{min-height:200px}}
+.inc-grid{align-items:start}
+.inc-photos{grid-template-rows:clamp(240px,22vw,340px) clamp(180px,16vw,240px) auto}
+.inc-photos figure{min-height:0}
+@media (max-width:640px){.inc-photos{grid-template-rows:220px 160px auto}}
