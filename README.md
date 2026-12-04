@@ -48,7 +48,7 @@ Copy lives in `tools/content.py`; layout in `tools/build.py`. After editing, reb
 python3 tools/build.py
 ```
 
-Styles: `assets/css/site.css`. Behaviour (forms, sliders, FAQ, menu): `assets/js/site.js`. Fonts (Plus Jakarta Sans, Inter) are self-hosted in `assets/fonts/`.
+Styles: `assets/css/site.css`. Behaviour (forms, sliders, FAQ, menu): `assets/js/site.js`. Fonts (Manrope, Inter) are self-hosted in `assets/fonts/`.
 
 ## What's built in
 

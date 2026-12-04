@@ -87,7 +87,7 @@
 
   /* ---------- reveal on scroll ---------- */
   if (!reduce && "IntersectionObserver" in window) {
-    var els = $$(".svc-grid>li,.ba-card,.benefits li,.area,.way,.g-item,.gal3 figure,.inc-list li,.mini-grid li,.trust-list li,.split-media");
+    var els = $$(".tiles>li,.benefits li,.four li,.area,.way,.rel li,.trust-list li,.ab-media,.mosaic figure,.svc-card");
     var rio = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); rio.unobserve(x.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -344,6 +344,48 @@
       send(form, new FormData(form), $("button[type=submit]", form), function () {
         done(form, "Request sent", "Sent to Ali. He'll confirm the time with you.");
       });
+    });
+  });
+
+  /* ---------- v2: quick quote, services preview, BA tabs, gallery strip ---------- */
+  $$("form[data-quick]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      var v = $("select", f).value;
+      if (openModal("quote", v)) e.preventDefault();
+    });
+  });
+  var prev = $(".sx-preview img");
+  if (prev) {
+    $$(".sx-row").forEach(function (r) {
+      function show() {
+        var src = r.getAttribute("data-img"); if (!src || prev.getAttribute("src") === src) return;
+        prev.classList.add("swap");
+        setTimeout(function () { prev.src = src; prev.onload = function () { prev.classList.remove("swap"); }; }, 180);
+      }
+      r.addEventListener("mouseenter", show); r.addEventListener("focus", show);
+    });
+  }
+  var tabs = $$(".ba-tab");
+  function selTab(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowDown" || k === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (k === "ArrowUp" || k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); selTab(n); n.focus(); }
+    });
+  });
+  var wk = $(".wk");
+  $$("[data-scroll]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!wk) return; var item = $(".wk-item", wk), w = item ? item.offsetWidth + 18 : 400;
+      wk.scrollBy({ left: w * +b.getAttribute("data-scroll"), behavior: reduce ? "auto" : "smooth" });
     });
   });
 
