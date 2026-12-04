@@ -466,7 +466,7 @@
       b.addEventListener("mouseleave", function () { b.style.transform = ""; });
     });
     // 5. 3D tilt on cards and gallery photos
-    $$(".tile, .wk-item, .sx-preview").forEach(function (c) {
+    $$(".tile, .sx-preview").forEach(function (c) {
       c.classList.add("tilt");
       c.addEventListener("mousemove", function (e) {
         var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;

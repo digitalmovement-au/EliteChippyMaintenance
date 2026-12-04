@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "16"
+VER = "17"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -554,16 +554,23 @@ def fx_head(lbl, title, text, hid):
     return f'<header class="fx-head">{label(lbl)}<h2 class="h-xl" id="{hid}">{title}</h2><p>{text}</p></header>'
 
 def about_fx():
-    cards = "".join(f'<li class="fx-card"><span class="stk-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
-    return f'''<section class="fx fx-dark" aria-labelledby="about-h">
+    panels = [("Qualified Carpenter", FOUR[0][1], "/img/pencil-mark.webp", "Marking a cut line on timber", "/about/", "More About Ali", ""),
+              ("Free Quotes", FOUR[1][1], "/img/tools-flatlay.webp", "Carpentry tools laid out", "/contact/#quote", "Get Free Quote", "quote"),
+              ("Homes and Businesses", FOUR[2][1], "/img/office-fitout.webp", "Office fit-out", "/services/", "See Services", ""),
+              ("Across Melbourne", FOUR[3][1], "/img/deck-verandah.webp", "Covered deck and verandah", "/service-areas/", "See Service Areas", "")]
+    li = ""
+    for i, (t, d, src, alt, href, cta, op) in enumerate(panels, 1):
+        attr = ' data-open="quote"' if op else ""
+        li += f'''<li><a class="pnl" href="{href}"{attr}>
+  {img(src, alt, 1600, 1067)}
+  <span class="pnl-in"><span class="pnl-n">0{i}</span><span class="pnl-t">{t}</span>
+  <span class="pnl-more"><span class="pnl-d">{d}</span><span class="pnl-cta">{cta} {ic("arrow")}</span></span></span></a></li>'''
+    return f'''<section class="fx fx-dark ab-sec" aria-labelledby="about-h">
   <div class="wrap">
     {fx_head("About Elite Chippy &amp; Maintenance", 'Ali, Qualified Carpenter <span class="accent">in Melbourne.</span>',
       "Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.", "about-h")}
-    <figure class="fx-photo">{img("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil", 1600, 1067)}
-      <figcaption><span class="stk-tag">Talk to Ali</span><a href="{TEL}">{PH}</a></figcaption></figure>
-    <ul class="fx-cards">{cards}</ul>
-    <div class="fx-btns">{btn_quote()}<a class="btn btn-light" href="/about/">More About Ali {ic("arrow")}</a></div>
   </div>
+  <ul class="pnls">{li}</ul>
 </section>'''
 
 def how_fx():
@@ -585,10 +592,10 @@ def work_fx():
              ("/img/door-install-800.webp", "Door installation", 800, 533, "", "Doors and frames"),
              ("/img/office-fitout-800.webp", "Office fit-out", 800, 533, "", "Commercial carpentry")]
     li = "".join(f'<li class="wk-item">{img(s, a, w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
+    dup = "".join(f'<li class="wk-item" aria-hidden="true">{img(s, "", w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
     return f'''<section class="fx fx-dark" aria-labelledby="work-h">
   <div class="wrap">{fx_head("Workmanship", 'The Kind of Work <span class="accent">Ali Does.</span>', "Decks, pergolas, doors, fit-outs and repairs. Photos marked Ali's job are his own; the others are for illustration.", "work-h")}</div>
-  <ul class="wk" tabindex="0" aria-label="Photo gallery">{li}</ul>
-  <div class="wrap fx-btns"><button class="circ" data-scroll="-1" aria-label="Scroll back">{ic("arrow-l")}</button><button class="circ" data-scroll="1" aria-label="Scroll forward">{ic("arrow")}</button></div>
+  <div class="wk-marquee" aria-label="Photo gallery"><ul class="wk-track">{li}{dup}</ul></div>
 </section>'''
 
 def quote_fx():
