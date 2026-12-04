@@ -689,3 +689,13 @@ body.modal-open{overflow:hidden}
   .banner .btns .btn{flex:1 1 auto}
   .hform .row2{grid-template-columns:1fr}
 }
+
+/* ---- CTAs: solid backgrounds only (no transparent / outline buttons) ---- */
+.btn-line{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn-line:hover{background:#fff;border-color:var(--ink)}
+.btn-line-light,.phero-card .btn-line,.qb .btn-line,.nav-mobile-cta .btn-line,.cta .btn-line-light,.banner .btn-line-light{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
+.btn-line-light:hover,.phero-card .btn-line:hover,.qb .btn-line:hover,.nav-mobile-cta .btn-line:hover,.cta .btn-line-light:hover,.banner .btn-line-light:hover{background:#000;border-color:#000;color:#fff}
+.circ{background:#fff}
+.mb-call{background:#262626;border-color:#262626!important}
+.mobile-bar{grid-template-columns:1fr 1.6fr!important}
+.area-b .btn{margin-top:2px}

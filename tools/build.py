@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "5"
+VER = "6"
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -42,7 +42,7 @@ def img(src, alt, w=800, h=533, cls="", eager=False):
     c = f' class="{cls}"' if cls else ""
     return f'<img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" {load}{c}>'
 
-def btn_quote(label="Get a free quote", job="", cls="btn btn-primary"):
+def btn_quote(label="Get Free Quote", job="", cls="btn btn-primary"):
     dj = f' data-job="{job}"' if job else ""
     return f'<a href="/contact/#quote" class="{cls}" data-open="quote"{dj}>{label} {ic("arrow")}</a>'
 
@@ -114,7 +114,7 @@ def callback_form(fid):
     <label class="chip"><input type="radio" name="best_time" value="Middle of the day"><span>Middle of the day</span></label>
     <label class="chip"><input type="radio" name="best_time" value="Afternoon"><span>Afternoon</span></label></div></fieldset>
   <label class="fld"><span>What's it about? <em>(optional)</em></span><textarea name="message" rows="3"></textarea></label>
-  <button type="submit" class="btn btn-primary btn-block">{ic("phone")} Ask Ali to call me</button>
+  <button type="submit" class="btn btn-primary btn-block">{ic("phone")} Ask Ali to Call Me</button>
   <div class="form-msg" role="status" aria-live="polite"></div>
 </form>'''
 
@@ -181,7 +181,7 @@ def header(active):
           <a href="/services/"{svc_cur}>Services</a>
           <button class="sub-toggle" aria-expanded="false" aria-controls="sub-services" aria-label="Show services">{ic("chev")}</button>
           <div class="sub" id="sub-services"><ul class="sub-grid">{svc}</ul>
-            <div class="sub-foot"><a href="/services/">All services {ic("arrow")}</a><a href="/service-areas/">Areas we cover {ic("arrow")}</a></div></div>
+            <div class="sub-foot"><a href="/services/">All Services {ic("arrow")}</a><a href="/service-areas/">Areas We Cover {ic("arrow")}</a></div></div>
         </li>
         <li>{a("/about/", "About", "about")}</li>
         <li>{a("/service-areas/", "Service Areas", "areas")}</li>
@@ -191,7 +191,7 @@ def header(active):
     </nav>
     <div class="hdr-cta">
       <a class="hdr-phone" href="{TEL}"><span class="hp-ic">{ic("phone")}</span><span class="hp-t"><small>Call Ali</small>{PH}</span></a>
-      <a href="/contact/#quote" class="btn btn-primary btn-sm hdr-quote" data-open="quote">Free quote</a>
+      <a href="/contact/#quote" class="btn btn-primary btn-sm hdr-quote" data-open="quote">Get Free Quote</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">{ic("menu", "i i-open")}{ic("close", "i i-close")}</button>
     </div>
   </div>
@@ -202,7 +202,7 @@ def footer():
     return f'''<footer class="site-footer">
   <div class="wrap foot-top">
     <p class="foot-big">Carpentry, repairs and maintenance across Melbourne. <a href="{TEL}">{PH}</a></p>
-    <div class="btns">{btn_quote()}{btn_callback("btn btn-line-light")}</div>
+    <div class="btns">{btn_quote()}</div>
   </div>
   <div class="wrap foot">
     <div class="foot-brand">
@@ -218,16 +218,14 @@ def footer():
     <div><h2 class="foot-h">Talk to Ali</h2><ul class="foot-contact">
       <li><a href="{TEL}">{ic("phone")} {PH}</a></li>
       <li><a href="mailto:{SITE["email"]}">{ic("mail")} <span>{EMAIL_WBR}</span></a></li>
-      <li><span>{ic("pin")} {SITE["area"]}</span></li>
-      <li><a href="/contact/#callback" data-open="callback">{ic("phone")} Ask Ali to call you back</a></li></ul>
+      <li><span>{ic("pin")} {SITE["area"]}</span></li></ul>
     </div>
   </div>
   <div class="wrap foot-base"><p>&copy; <span data-year>2026</span> Elite Chippy &amp; Maintenance. Melbourne, VIC.</p><p><a href="#top">Back to top ↑</a></p></div>
 </footer>
 <div class="mobile-bar" aria-label="Quick contact">
   <a href="{TEL}" class="mb-call">{ic("phone")} Call</a>
-  <a href="/contact/#callback" class="mb-cb" data-open="callback">Callback</a>
-  <a href="/contact/#quote" class="mb-quote" data-open="quote">Free quote</a>
+  <a href="/contact/#quote" class="mb-quote" data-open="quote">Get Free Quote</a>
 </div>'''
 
 def modals():
@@ -237,14 +235,6 @@ def modals():
     {label("Free quote")}<h2 class="h-md" id="mq-h">Tell Ali about the job</h2>
     <p class="muted">A few quick questions and a photo or two. It goes straight to Ali.</p>
     {quote_form("modal-quote-form")}
-  </div>
-</dialog>
-<dialog class="modal modal-sm" id="modal-callback" aria-labelledby="mc-h">
-  <div class="modal-in">
-    <button class="modal-x" data-close aria-label="Close">{ic("close")}</button>
-    {label("Callback")}<h2 class="h-md" id="mc-h">Request a callback</h2>
-    <p class="muted">Leave your name and number and Ali will call you back.</p>
-    {callback_form("modal-callback-form")}
   </div>
 </dialog>'''
 
@@ -318,7 +308,7 @@ def hero_form(job=""):
     <label class="fld"><span>Job</span><select name="job" required><option value="">Choose one</option>{opts}</select></label>
   </div>
   <label class="fld"><span>Details <em>(optional)</em></span><textarea name="message" rows="2" placeholder="Sizes, what needs doing, when"></textarea></label>
-  <button type="submit" class="btn btn-primary btn-block">Get my free quote {ic("arrow")}</button>
+  <button type="submit" class="btn btn-primary btn-block">Get Free Quote {ic("arrow")}</button>
   <p class="hform-f">Want to send photos? <a href="/contact/#quote" data-open="quote"{f' data-job="{job}"' if job else ""}>Use the full quote form</a></p>
   <div class="form-msg" role="status" aria-live="polite"></div>
 </form>'''
@@ -334,7 +324,7 @@ def hero_page(eb, h1, intro, crumb_items, image, quick=False, home=False, job=""
       {label(eb)}
       {h}
       <p class="lead">{intro}</p>
-      <div class="btns">{btn_callback("btn btn-line-light")}<a class="btn btn-line-light" href="{TEL}">{ic("phone")} {PH}</a></div>
+      <div class="btns">{btn_quote()}<a class="btn btn-line-light" href="{TEL}">{ic("phone")} {PH}</a></div>
       {trust_ul}
     </div>
     <div class="banner-form">{hero_form(job)}</div>
@@ -348,7 +338,7 @@ def hero_plain(eb, h1, intro, crumb_items):
     {label(eb)}
     <h1 class="h-xl">{h1}</h1>
     <p class="lead">{intro}</p>
-    <div class="btns">{btn_quote()}{btn_callback()}</div>
+    <div class="btns">{btn_quote()}</div>
     {call_line()}
   </div>
 </section>'''
@@ -382,7 +372,7 @@ def services_index(title="Carpentry and maintenance, start to finish", intro="Fo
 def strip_cta(title, text, dark=False):
     return f'''<div class="strip{' strip-dark' if dark else ''}">
   <div class="strip-t"><h3>{title}</h3><p>{text}</p></div>
-  <div class="strip-b">{btn_quote()}{btn_callback()}</div>
+  <div class="strip-b">{btn_quote()}</div>
 </div>'''
 
 def before_after(n="02"):
@@ -398,7 +388,7 @@ def before_after(n="02"):
     <span class="ba-line" aria-hidden="true"><span class="ba-knob">{ic("drag")}</span></span>
     <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(j["title"])}">
   </div>
-  <div class="ba-cap"><h3>{j["title"]}</h3><p>{j["text"]}</p>{btn_quote("Quote a job like this", j["key"], "link-arrow")}</div>
+  <div class="ba-cap"><h3>{j["title"]}</h3><p>{j["text"]}</p>{btn_quote(job=j["key"], cls="link-arrow")}</div>
 </div>'''
     return f'''<section class="sec sec-beige" id="before-after" aria-labelledby="ba-h">
   <div class="wrap ba-wrap">
@@ -424,7 +414,7 @@ def about_block(n="03"):
       <h2 class="h-lg" id="about-h">Ali, qualified carpenter in Melbourne</h2>
       <p class="statement">Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.</p>
       <ul class="four">{four}</ul>
-      <div class="btns"><a class="btn btn-dark" href="/about/">More about Ali {ic("arrow")}</a>{btn_callback()}</div>
+      <div class="btns">{btn_quote()}<a class="btn btn-dark" href="/about/">More About Ali {ic("arrow")}</a></div>
     </div>
   </div>
 </section>'''
@@ -465,7 +455,7 @@ def quote_section(title="What is the job?", sid="quote", n=None, tone="beige"):
       <h2 class="h-lg" id="{sid}-h">{title}</h2>
       <p class="muted">Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.</p>
       <ul class="ticks">{"".join(f"<li>{ic('check')}{t}</li>" for t in ["Free, no-obligation quote", "Add up to 5 photos", "Goes straight to Ali"])}</ul>
-      <p class="muted">Rather talk it through? <a class="link" href="/contact/#callback" data-open="callback">Request a callback</a> or call <a class="link" href="{TEL}">{PH}</a>.</p>
+      <p class="muted">Rather talk it through? Call Ali on <a class="link" href="{TEL}">{PH}</a>.</p>
     </div>
     <div class="form-card">{quote_form(sid + "-form")}</div>
   </div>
@@ -479,7 +469,7 @@ def faq_block(title, items, intro="Anything else, ask Ali directly.", idp="faq",
     return f'''<section class="sec {('sec-' + tone) if tone else ''}" aria-labelledby="{idp}-h">
   <div class="wrap faq">
     <div class="faq-head">{label("Questions", n)}<h2 class="h-lg" id="{idp}-h">{title}</h2><p class="muted">{intro}</p>
-      <div class="btns">{btn_callback("btn btn-dark", "Ask Ali on a callback")}{btn_quote(cls="btn btn-line")}</div></div>
+      <div class="btns">{btn_quote()}</div></div>
     <div class="faq-list">{qs}</div>
   </div>
 </section>'''
@@ -490,12 +480,11 @@ def cta_final():
     <div>
       {label("Free quotes across Melbourne")}
       <h2 class="h-xl">Get a free quote from Ali</h2>
-      <p class="lead">Send the job with a few photos, or leave your number and Ali will call you back.</p>
+      <p class="lead">Send the job with a few photos and Ali will get back to you with a free quote.</p>
     </div>
     <div class="cta-actions">
       {btn_quote(cls="btn btn-light")}
-      {btn_callback("btn btn-line-light")}
-      <a class="btn btn-line-light" href="/contact/#book">{ic("cal")} Book a time</a>
+      <a class="btn btn-line-light" href="/contact/#book">{ic("cal")} Book a Time</a>
       <a class="cta-phone" href="{TEL}"><small>Or call Ali on</small>{PH}</a>
     </div>
   </div>
@@ -504,7 +493,7 @@ def cta_final():
 def service_tiles():
     return "<ul class=\"tiles\">" + "".join(f'''<li><a class="tile" href="/{s["slug"]}/">
   <span class="tile-img">{img(s["card"], s["name"] + " in Melbourne", 800, 533)}</span>
-  <span class="tile-b"><span class="tile-n">0{i}</span><span class="tile-name">{s["name"]}</span><span class="tile-short">{s["short"]}</span><span class="tile-more">See what's involved {ic("arrow")}</span></span></a></li>''' for i, s in enumerate(SERVICES, 1)) + "</ul>"
+  <span class="tile-b"><span class="tile-n">0{i}</span><span class="tile-name">{s["name"]}</span><span class="tile-short">{s["short"]}</span><span class="tile-more">See What's Involved {ic("arrow")}</span></span></a></li>''' for i, s in enumerate(SERVICES, 1)) + "</ul>"
 
 def related(exclude):
     return "<ul class=\"rel\">" + "".join(f'<li><a href="/{s["slug"]}/">{img(s["card"], "", 160, 107)}<span>{s["name"]}<small>{s["short"]}</small></span>{ic("arrow")}</a></li>' for s in SERVICES if s["slug"] != exclude) + "</ul>"
@@ -553,12 +542,12 @@ def build_service(s):
       {label("What is included")}
       <h2 class="h-lg" id="inc-h">{s["h2"]}</h2>
       <div class="prose">{paras}</div>
-      <div class="btns">{btn_quote("Get a free quote for this job", s["key"])}{btn_callback()}</div>
+      <div class="btns">{btn_quote(job=s["key"])}</div>
     </div>
     <div class="svc-card">
       <h3>{s["name"]}: what Ali does</h3>
       <ul class="inc">{inc}</ul>
-      <div class="svc-card-foot"><a href="/contact/#book">{ic("cal")} Book a time</a><a href="{TEL}">{ic("phone")} {PH}</a></div>
+      <div class="svc-card-foot"><a href="/contact/#book">{ic("cal")} Book a Time</a><a href="{TEL}">{ic("phone")} {PH}</a></div>
     </div>
   </div>
 </section>
@@ -568,7 +557,7 @@ def build_service(s):
       <figure class="m-a">{img(g[0][0], g[0][1])}</figure>
       <figure class="m-b">{img(g[1][0], g[1][1])}</figure>
       <figure class="m-c">{img(g[2][0], g[2][1])}</figure>
-      <div class="m-d"><p>Photos are for illustration. Ali's own job photos will replace them.</p><a class="link-arrow" href="/#before-after">See Ali's before and after {ic("arrow")}</a></div>
+      <div class="m-d"><p>Photos are for illustration. Ali's own job photos will replace them.</p><a class="link-arrow" href="/#before-after">See Ali's Before and After {ic("arrow")}</a></div>
     </div>
   </div>
 </section>
@@ -581,10 +570,10 @@ def build_service(s):
 <section class="quote-band" aria-label="Free quote">
   <div class="wrap qb">
     <div>{label("Free quote")}<h2 class="h-md">Tell Ali about the job</h2><p>A few quick questions and a photo or two. It goes straight to Ali.</p></div>
-    <div class="btns">{btn_quote("Start my free quote", s["key"], "btn btn-primary btn-lg")}{btn_callback()}</div>
+    <div class="btns">{btn_quote(job=s["key"], cls="btn btn-primary btn-lg")}</div>
   </div>
 </section>
-{faq_block(s["faq_title"], s["faqs"], "Anything else, ask Ali on a callback.", "svc-faq")}
+{faq_block(s["faq_title"], s["faqs"], "Anything else, ask Ali directly.", "svc-faq")}
 <section class="sec sec-beige" aria-labelledby="more-h">
   <div class="wrap">
     {label("Also from Elite Chippy")}
@@ -630,9 +619,9 @@ def build_about():
 def build_contact():
     short = ["Deck", "Pergola", "Doors or frames", "Interior fit-out", "Repairs or installs", "General maintenance", "Handyman jobs", "Commercial work", "Something else"]
     jobs = "".join(f'<label class="chip"><input type="radio" name="job" value="{l}" required><span>{l}</span></label>' for l in short)
-    ways = [("doc", "Free quote", "Answer a few quick questions and add photos. It goes straight to Ali.", btn_quote("Get a free quote", cls="btn btn-primary")),
-            ("phone", "Callback", "Leave your name and number and Ali will call you back.", btn_callback("btn btn-dark", "Request a callback")),
-            ("cal", "Book a time", "Pick a day and a time of day that suit you. Ali will confirm it.", f'<a class="btn btn-line" href="#book">{ic("cal")} Book a time</a>')]
+    ways = [("doc", "Free quote", "Answer a few quick questions and add photos. It goes straight to Ali.", btn_quote()),
+            ("phone", "Call Ali", "Talk the job through with Ali directly. Call or text any time.", f'<a class="btn btn-dark" href="{TEL}">{ic("phone")} Call {PH}</a>'),
+            ("cal", "Book a time", "Pick a day and a time of day that suit you. Ali will confirm it.", f'<a class="btn btn-line" href="#book">{ic("cal")} Book a Time</a>')]
     wcards = "".join(f'<li class="way"><span class="way-ic">{ic(i)}</span><h2 class="h-md">{t}</h2><p>{d}</p>{b}</li>' for i, t, d, b in ways)
     details = [("phone", "Call or text", f'<a href="{TEL}">{PH}</a>'), ("mail", "Email", f'<a href="mailto:{SITE["email"]}">{EMAIL_WBR}</a>'),
                ("pin", "Service area", SITE["area"]), ("fb", "Facebook", f'<a href="{SITE["facebook"]}" target="_blank" rel="noopener">Elite Chippy &amp; Maintenance</a>')]
@@ -647,7 +636,7 @@ def build_contact():
       {label("Book a time")}
       <h2 class="h-lg" id="book-h">Pick a day that suits</h2>
       <p class="muted">Choose the job, a day and a time of day. Ali will confirm the time with you.</p>
-      <p class="muted">Rather send the details first? <a class="link" href="#quote">Get a free quote</a> or <a class="link" href="#callback" data-open="callback">request a callback</a>.</p>
+      <p class="muted">Rather send the details first? <a class="link" href="#quote">Get a free quote</a>.</p>
     </div>
     <form class="bkf form-card" id="book-form" data-form="booking" novalidate>
       <input type="hidden" name="form_type" value="Booking request">
@@ -664,7 +653,7 @@ def build_contact():
         <label class="fld"><span>Suburb</span><input name="suburb" autocomplete="address-level2" required></label>
         <label class="fld"><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email"></label></div>
         <label class="fld"><span>Anything Ali should know? <em>(optional)</em></span><textarea name="message" rows="3"></textarea></label></fieldset>
-      <button type="submit" class="btn btn-primary btn-block">{ic("cal")} Send booking request</button>
+      <button type="submit" class="btn btn-primary btn-block">{ic("cal")} Send Booking Request</button>
       <p class="qf-small">Ali will confirm the time with you. Prefer to talk? Call <a href="{TEL}">{PH}</a>.</p>
       <div class="form-msg" role="status" aria-live="polite"></div>
     </form>
@@ -684,14 +673,14 @@ def build_contact():
 def build_areas():
     cards = "".join(f'''<li class="area"><span class="area-n">0{i}</span><h2 class="h-md">{n}</h2><p>{d}</p>
 <p class="subs">{"".join(f"<span>{x.strip()}</span>" for x in s.split(","))}<span>and surrounds</span></p>
-<div class="area-b">{btn_quote(cls="link-arrow")}<a class="link-arrow" href="/contact/#callback" data-open="callback">Request a callback {ic("arrow")}</a></div></li>''' for i, (n, d, s) in enumerate(AREAS, 1))
+<div class="area-b">{btn_quote(cls="btn btn-primary btn-sm")}</div></li>''' for i, (n, d, s) in enumerate(AREAS, 1))
     links = "".join(f'<li><a href="/{s["slug"]}/"><span>{s["name"]} Melbourne</span>{ic("arrow")}</a></li>' for s in SERVICES)
     body = f'''{hero_page("Service areas", "Carpenter across Melbourne",
-        "Ali works across Melbourne, residential and commercial. Not sure if your suburb is covered? Request a callback and ask.",
+        "Ali works across Melbourne, residential and commercial. Not sure if your suburb is covered? Call Ali and ask.",
         [("Home", "/"), ("Service areas", None)], ("/img/tools-flatlay.webp", "Carpentry tools laid out ready for a job"))}
 <section class="sec" aria-label="Areas">
   <div class="wrap"><ul class="areas">{cards}</ul>
-  {strip_cta("Outside these areas?", "Ask anyway. Request a callback and Ali will let you know.")}</div>
+  {strip_cta("Outside these areas?", "Ask anyway. Call Ali or send the job and he will let you know.")}</div>
 </section>
 <section class="sec sec-beige" aria-labelledby="sa-h">
   <div class="wrap two">
