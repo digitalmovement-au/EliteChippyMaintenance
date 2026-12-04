@@ -258,7 +258,6 @@ def footer():
       {btn_quote()}
       <a class="ft-book" href="/contact/#book">{ic("cal")} Or Book a Time</a></div>
   </div>
-  <div class="ft-word" aria-hidden="true">ELITE CHIPPY</div>
   <div class="wrap ft-base">
     <p>&copy; <span data-year>2026</span> Elite Chippy &amp; Maintenance. Carpentry and maintenance, Melbourne VIC.</p>
     <a class="ft-fb" href="{SITE["facebook"]}" target="_blank" rel="noopener" aria-label="Elite Chippy &amp; Maintenance on Facebook">{ic("fb")}</a>
