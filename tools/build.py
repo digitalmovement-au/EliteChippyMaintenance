@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "23"
+VER = "24"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -238,17 +238,15 @@ def header(active):
 
 def footer():
     svc = "".join(f'<li><a href="/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES)
-    cards = [("phone", "Call or Text Ali", PH, TEL), ("mail", "Email", EMAIL_WBR, "mailto:" + SITE["email"]), ("pin", "Service Area", "Across Melbourne, VIC", "/service-areas/")]
+    cards = [("phone", "Call or Text Ali", PH, TEL), ("mail", "Email", SITE["email"], "mailto:" + SITE["email"]), ("pin", "Service Area", "Across Melbourne, VIC", "/service-areas/")]
     cc = "".join(f'<a class="fc" href="{h}"><span class="fc-ic">{ic(i)}</span><span><small>{l}</small><strong>{v}</strong></span></a>' for i, l, v, h in cards)
     return f'''<footer class="site-footer">
-  <div class="wrap ft-top">
+  <div class="wrap ft-cards">{cc}</div>
+  <div class="wrap ft-cols">
     <div class="ft-brand">
       <img src="/img/logo.webp" alt="Elite Chippy &amp; Maintenance" width="200" height="81" loading="lazy">
       <p>Quality carpentry, repairs and property maintenance across Melbourne. Residential and commercial, by Ali, a qualified carpenter.</p>
     </div>
-    <div class="ft-cards">{cc}</div>
-  </div>
-  <div class="wrap ft-cols">
     <div><h2 class="foot-h">Services</h2><ul class="ft-links ft-2col">{svc}</ul></div>
     <div><h2 class="foot-h">Elite Chippy</h2><ul class="ft-links">
       <li><a href="/">Home</a></li><li><a href="/services/">All Services</a></li><li><a href="/#before-after">Before and After</a></li>
