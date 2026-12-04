@@ -319,7 +319,9 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
     graph = [biz_schema()] + list(schema)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     url = D + path
-    return f'''<!doctype html>
+    depth = len([x for x in path.split("/") if x and not x.endswith(".html")])
+    pre = "../" * depth
+    doc = f'''<!doctype html>
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
@@ -344,7 +346,7 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
 <link rel="stylesheet" href="/assets/css/site.css?v={VER}">
 <script type="application/ld+json">{ld}</script>
 </head>
-<body class="{body_cls}">
+<body class="{body_cls}" data-endpoint="/api/send.php">
 {header(active)}
 <main id="main">
 {body}
@@ -355,6 +357,19 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
 </body>
 </html>
 '''
+    return relativise(doc, pre, path == "/404.html")
+
+def relativise(doc, pre, is404=False):
+    """Make site links relative so it works at a domain root or in a subfolder (GitHub Pages)."""
+    import re
+    if is404:
+        # 404 is served at any depth: work out the site root at runtime
+        base = ('<script>(function(){var h=location.hostname,s=location.pathname.split("/")[1];'
+                'document.write(\'<base href="\'+(/github\\.io$/.test(h)&&s?"/"+s+"/":"/")+\'">\')})()</script>')
+        doc = doc.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n" + base, 1)
+        return re.sub(r'((?:href|src|data-endpoint)=")/(?!/)', r'\1', doc).replace('href=""', 'href="./"')
+    doc = re.sub(r'((?:href|src|data-endpoint)=")/(?!/)', lambda m: m.group(1) + pre, doc)
+    return doc.replace('href=""', 'href="./"').replace('href="#', 'href="#')
 
 def hero_inner(eb, h1, intro, crumb_items, image=None, extra=""):
     media = ""

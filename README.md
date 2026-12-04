@@ -2,6 +2,10 @@
 
 Static rebuild of [elitechippymaintenance.com.au](https://www.elitechippymaintenance.com.au/) for Ali, qualified carpenter, Melbourne.
 Plain HTML, CSS and JavaScript — no framework, no build step needed to host it. The repo root is the web root.
+Links are relative, so it works at a domain root or in a subfolder.
+
+**Preview:** https://digitalmovement-au.github.io/EliteChippyMaintenance/ (GitHub Pages). Pages is static hosting only, so the forms
+show their "call Ali" error there; they send on PHP hosting.
 
 ## Pages (same URLs as the current site)
 
