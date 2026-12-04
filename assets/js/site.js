@@ -316,7 +316,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault(); if (!validate(form)) return;
       send(form, new FormData(form), $("button[type=submit]", form), function () {
-        done(form, "Request sent", "Sent to Ali. He'll call you back as soon as he can.");
+        done(form, "Request sent", form.getAttribute("data-done") || "Sent to Ali. He'll call you back as soon as he can.");
       });
     });
     form._reset = function () {

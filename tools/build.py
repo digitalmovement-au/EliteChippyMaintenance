@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "4"
+VER = "5"
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -252,6 +252,7 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
     graph = [biz_schema()] + list(schema)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     url = D + path
+    if '<section class="banner' in body: body_cls = (body_cls + " has-banner").strip()
     depth = len([x for x in path.split("/") if x and not x.endswith(".html")])
     doc = f'''<!doctype html>
 <html lang="en-AU">
@@ -300,22 +301,43 @@ def quick_quote(cls=""):
   <button class="btn btn-primary" type="submit">Start {ic("arrow")}</button></div>
 </form>'''
 
-def hero_page(eb, h1, intro, crumb_items, image, quick=False, home=False):
-    tag = "h1"
-    h = f'<{tag} class="{"h-hero" if home else "h-xl"}">{h1}</{tag}>'
-    q = quick_quote("hero") if quick else ""
-    return f'''<section class="phero{' phero-home' if home else ''}">
-  <div class="phero-media">{img(image[0], image[1], 1600, 1067, eager=True)}</div>
-  <div class="wrap phero-in">
-    <div class="phero-card">
+def hero_form(job=""):
+    opts = "".join(f'<option value="{l if k != "other" else "Something else"}"{" selected" if k == job else ""}>{l if k != "other" else "Something else"}</option>' for k, l in PICKS)
+    return f'''<form class="hform" id="hero-form" data-form="callback" data-done="Sent to Ali. He'll look at the job and get back to you with a free quote." novalidate>
+  <input type="hidden" name="form_type" value="Banner enquiry">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="hform-k">Free quote</p>
+  <h2 class="hform-h">Tell Ali about the job</h2>
+  <p class="hform-s">Goes straight to Ali. He'll get back to you with a free quote.</p>
+  <div class="row2">
+    <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label class="fld"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +()]{{8,}}"></label>
+  </div>
+  <div class="row2">
+    <label class="fld"><span>Suburb</span><input name="suburb" autocomplete="address-level2" required></label>
+    <label class="fld"><span>Job</span><select name="job" required><option value="">Choose one</option>{opts}</select></label>
+  </div>
+  <label class="fld"><span>Details <em>(optional)</em></span><textarea name="message" rows="2" placeholder="Sizes, what needs doing, when"></textarea></label>
+  <button type="submit" class="btn btn-primary btn-block">Get my free quote {ic("arrow")}</button>
+  <p class="hform-f">Want to send photos? <a href="/contact/#quote" data-open="quote"{f' data-job="{job}"' if job else ""}>Use the full quote form</a></p>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+</form>'''
+
+def hero_page(eb, h1, intro, crumb_items, image, quick=False, home=False, job=""):
+    h = f'<h1 class="{"h-hero" if home else "h-xl"}">{h1}</h1>'
+    trust_ul = "" if home else '<ul class="banner-trust">' + "".join(f'<li>{ic("check")}{x}</li>' for x in ["Qualified carpenter", "Residential and commercial", "Free quotes"]) + "</ul>"
+    return f'''<section class="banner{' banner-home' if home else ''}">
+  <div class="banner-bg">{img(image[0], image[1], 1600, 1067, eager=True)}</div>
+  <div class="wrap banner-in">
+    <div class="banner-copy">
       {crumbs(crumb_items) if crumb_items else ""}
       {label(eb)}
       {h}
       <p class="lead">{intro}</p>
-      <div class="btns">{btn_quote()}{btn_callback()}</div>
-      {call_line()}
+      <div class="btns">{btn_callback("btn btn-line-light")}<a class="btn btn-line-light" href="{TEL}">{ic("phone")} {PH}</a></div>
+      {trust_ul}
     </div>
-    {q}
+    <div class="banner-form">{hero_form(job)}</div>
   </div>
 </section>'''
 
@@ -524,7 +546,7 @@ def build_service(s):
     inc = "".join(f'<li>{ic("check")}<span>{t}</span></li>' for t in s["included"])
     paras = "".join(f"<p>{p}</p>" for p in s["paras"])
     benefits = "".join(f'<li><span class="f-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
-    body = f'''{hero_page(s["eyebrow"], s["h1"], s["intro"], [("Home", "/"), ("Services", "/services/"), (s["name"], None)], s["hero"])}
+    body = f'''{hero_page(s["eyebrow"], s["h1"], s["intro"], [("Home", "/"), ("Services", "/services/"), (s["name"], None)], s["hero"], job=s["key"])}
 <section class="sec" aria-labelledby="inc-h">
   <div class="wrap svc">
     <div class="svc-copy">
