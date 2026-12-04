@@ -1160,3 +1160,12 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .nav-list>li>a::after{display:none!important}
 .site-footer .foot{padding-top:64px}
 .qx{padding-bottom:clamp(72px,8vw,110px)}
+/* menu: centred between logo and actions, larger and bolder */
+@media (min-width:1021px){
+  .nav{flex:1;margin-left:0;display:flex;justify-content:center}
+  .nav-list{justify-content:center;gap:6px}
+  .nav-list>li>a{font-size:1.08rem;font-weight:800;letter-spacing:-.01em;padding:10px 14px;color:#fff}
+  .nav-list>li>a:hover,.nav-list a[aria-current]{color:var(--timber)}
+  .sub-toggle .i{width:18px;height:18px}
+}
+@media (min-width:1021px) and (max-width:1180px){.nav-list>li>a{font-size:1rem;padding:10px 10px}}
