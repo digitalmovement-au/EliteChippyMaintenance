@@ -1169,3 +1169,4 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .sub-toggle .i{width:18px;height:18px}
 }
 @media (min-width:1021px) and (max-width:1180px){.nav-list>li>a{font-size:1rem;padding:10px 10px}}
+.stk-p{max-width:none}
