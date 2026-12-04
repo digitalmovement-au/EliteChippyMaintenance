@@ -881,3 +881,16 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 @media (max-width:1020px){.banner-home{padding-bottom:88px}}
 
 .tb-t strong.tb-t-h{display:block}
+
+/* ================= before & after: stacking cards (same feel as services) ================= */
+.ba-sec{padding-top:clamp(56px,6vw,88px);border-top:1px solid #222}
+.ba-sec::before{top:-200px}
+.stk-slider{background:#222;min-height:420px}
+.stk-slider .ba{position:absolute;inset:0;aspect-ratio:auto;border-radius:20px;box-shadow:none;background:#222}
+.stk-slider .ba-tag{top:18px}
+.ba-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;
+  background:rgba(18,18,18,.78);backdrop-filter:blur(6px);color:#fff;font-family:var(--f-h);font-weight:700;font-size:.82rem;pointer-events:none;z-index:2;transition:opacity .4s}
+.ba-hint .i{width:16px;height:16px;color:var(--timber)}
+.stk-slider:hover .ba-hint,.stk-slider:focus-within .ba-hint{opacity:0}
+.stk-ba .stk-btns .btn{min-height:50px}
+@media (max-width:900px){.stk-slider{aspect-ratio:4/5;min-height:0}}

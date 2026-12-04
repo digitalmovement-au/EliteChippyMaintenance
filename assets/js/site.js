@@ -489,7 +489,7 @@
       raf = false;
       var mobile = innerWidth <= 640;
       cards.forEach(function (c, i) {
-        var next = cards[i + 1];
+        var next = c.nextElementSibling && c.nextElementSibling.classList.contains("stk") ? c.nextElementSibling : null;
         if (!next || mobile) { c.style.transform = ""; c.style.filter = ""; return; }
         var top = parseFloat(getComputedStyle(c).top) || 0, h = c.offsetHeight;
         var p = (top + h - next.getBoundingClientRect().top) / h; p = Math.max(0, Math.min(1, p));

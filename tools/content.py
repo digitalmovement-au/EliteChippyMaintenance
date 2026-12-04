@@ -212,11 +212,11 @@ AREAS = [("Inner Melbourne", "Carpentry, repairs and maintenance in Melbourne's 
          ("Western suburbs", "Carpentry, repairs and maintenance in Melbourne's western suburbs.", "Footscray, Sunshine, Williamstown, Altona, Werribee, Point Cook")]
 
 JOBS = [  # real before/after photos from Ali's Facebook page
-    {"title": "New wall, frame and door", "text": "An open entry turned into a proper hallway.",
+    {"title": "New wall, frame and door", "text": "An open entry turned into a proper hallway.", "done": ["New wall framed to close in the entry", "Door frame fitted", "New door hung"],
      "before": ("/img/jobs/entry-wall-before.webp", "Open entry closed in with a new wall, door frame and door, before"),
      "after": ("/img/jobs/entry-wall-after.webp", "Open entry closed in with a new wall, door frame and door, after"),
      "w": 552, "h": 766, "key": "fitout"},
-    {"title": "Wall and skirting repair", "text": "Broken through at floor level, repaired and finished with new skirting.",
+    {"title": "Wall and skirting repair", "text": "Broken through at floor level, repaired and finished with new skirting.", "done": ["Broken wall section repaired", "Finished with new skirting"],
      "before": ("/img/jobs/skirting-repair-before.webp", "Wall and skirting broken through at floor level, repaired, before"),
      "after": ("/img/jobs/skirting-repair-after.webp", "Wall and skirting broken through at floor level, repaired, after"),
      "w": 724, "h": 728, "key": "repairs"},

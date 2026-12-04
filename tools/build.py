@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "13"
+VER = "14"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -444,30 +444,39 @@ def strip_cta(title, text, dark=False):
 </div>'''
 
 def before_after(n="02"):
-    tabs = "".join(f'<button class="ba-tab" role="tab" id="ba-t{i}" aria-controls="ba-p{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><span>0{i+1}</span>{j["title"]}</button>' for i, j in enumerate(JOBS))
-    panels = ""
-    for i, j in enumerate(JOBS):
+    cards = ""
+    for i, j in enumerate(JOBS, 1):
         b, a = j["before"], j["after"]
-        panels += f'''<div class="ba-panel" role="tabpanel" id="ba-p{i}" aria-labelledby="ba-t{i}"{'' if i == 0 else ' hidden'}>
-  <div class="ba" style="--pos:50%">
-    <img class="ba-after" src="{a[0]}" alt="{esc(a[1])}" width="{j["w"]}" height="{j["h"]}" loading="lazy" decoding="async">
-    <div class="ba-before-wrap"><img class="ba-before" src="{b[0]}" alt="{esc(b[1])}" width="{j["w"]}" height="{j["h"]}" loading="lazy" decoding="async"></div>
-    <span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span>
-    <span class="ba-line" aria-hidden="true"><span class="ba-knob">{ic("drag")}</span></span>
-    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(j["title"])}">
+        tone = "dark" if i % 2 else "light"
+        ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in j["done"])
+        cards += f'''<li class="stk stk-{tone} stk-ba" style="--i:{i}">
+  <div class="stk-copy">
+    <div class="stk-top"><span class="stk-n">0{i}</span><span class="stk-tag">Ali's Job</span></div>
+    <h3 class="stk-h">{j["title"]}</h3>
+    <p class="stk-p">{j["text"]}</p>
+    <ul class="stk-list">{ticks}</ul>
+    <div class="stk-btns">{btn_quote(job=j["key"])}<a class="stk-link" href="{SITE["facebook"]}" target="_blank" rel="noopener">See More on Facebook {ic("arrow")}</a></div>
   </div>
-  <div class="ba-cap"><h3>{j["title"]}</h3><p>{j["text"]}</p>{btn_quote(job=j["key"], cls="link-arrow")}</div>
-</div>'''
-    return f'''<section class="sec sec-beige" id="before-after" aria-labelledby="ba-h">
-  <div class="wrap ba-wrap">
-    <div class="ba-side">
-      {label("From Ali's own photos", n)}
-      <h2 class="h-lg" id="ba-h">Before and after</h2>
-      <p class="muted">Two jobs from the Elite Chippy &amp; Maintenance Facebook page. Drag the handle to compare.</p>
-      <div class="ba-tabs" role="tablist" aria-label="Jobs">{tabs}</div>
-      <div class="ba-note"><h3>Got something that needs fixing?</h3><p>Send a photo of it. Ali will tell you what it needs and what it will cost.</p>{btn_quote()}</div>
+  <div class="stk-img stk-slider">
+    <div class="ba" style="--pos:50%">
+      <img class="ba-after" src="{a[0]}" alt="{esc(a[1])}" width="{j["w"]}" height="{j["h"]}" loading="lazy" decoding="async">
+      <div class="ba-before-wrap"><img class="ba-before" src="{b[0]}" alt="{esc(b[1])}" width="{j["w"]}" height="{j["h"]}" loading="lazy" decoding="async"></div>
+      <span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span>
+      <span class="ba-line" aria-hidden="true"><span class="ba-knob">{ic("drag")}</span></span>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(j["title"])}">
     </div>
-    <div class="ba-stage">{panels}</div>
+    <span class="ba-hint" aria-hidden="true">{ic("drag")} Drag to compare</span>
+  </div>
+</li>'''
+    return f'''<section class="stack-sec ba-sec" id="before-after" aria-labelledby="ba-h">
+  <div class="wrap">
+    <header class="stack-head">
+      {label("From Ali's Own Photos")}
+      <h2 class="h-xl" id="ba-h">Before and <span class="accent">After.</span></h2>
+      <p>Two jobs from the Elite Chippy &amp; Maintenance Facebook page. Drag the handle to compare.</p>
+    </header>
+    <ol class="stack">{cards}</ol>
+    {strip_cta("Got something that needs fixing?", "Send a photo of it. Ali will tell you what it needs and what it will cost.", True)}
   </div>
 </section>'''
 
