@@ -925,3 +925,9 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .bx-head,.bx-grid{grid-template-columns:1fr}
   .bx-card:nth-child(2){margin-top:0}
 }
+/* before & after cards: aligned tops, equal heights */
+.bx-grid{align-items:stretch}
+.bx-card:nth-child(2){margin-top:0}
+.bx-card{display:flex;flex-direction:column}
+.bx-body{display:flex;flex-direction:column;flex:1}
+.bx-body .btn{margin-top:auto;align-self:flex-start}
