@@ -651,7 +651,7 @@ def svc_grid_fx(exclude=None, lbl="Also from Elite Chippy", title='More Carpentr
         if s["slug"] == exclude: continue
         cards += f'''<li><a class="sg" href="/{s["slug"]}/">
   <span class="sg-img">{img(s["card"], s["name"] + " in Melbourne", 800, 533)}<span class="stk-tag">{TAGS[s["slug"]]}</span></span>
-  <span class="sg-b"><span class="stk-n">0{i}</span><span class="sg-t">{s["name"]}</span><span class="sg-s">{s["short"]}</span><span class="sg-more">Learn More {ic("arrow")}</span></span></a></li>'''
+  <span class="sg-b"><span class="sg-t">{s["name"]}</span><span class="sg-s">{s["short"]}</span><span class="sg-more">Learn More {ic("arrow")}</span></span></a></li>'''
     return f'''<section class="fx fx-dark" aria-labelledby="sg-h">
   <div class="wrap">
     {fx_head(lbl, title, text, "sg-h")}
