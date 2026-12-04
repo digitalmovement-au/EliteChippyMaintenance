@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "21"
+VER = "22"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -236,27 +236,33 @@ def header(active):
 
 def footer():
     svc = "".join(f'<li><a href="/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES)
+    cards = [("phone", "Call or Text Ali", PH, TEL), ("mail", "Email", EMAIL_WBR, "mailto:" + SITE["email"]), ("pin", "Service Area", "Across Melbourne, VIC", "/service-areas/")]
+    cc = "".join(f'<a class="fc" href="{h}"><span class="fc-ic">{ic(i)}</span><span><small>{l}</small><strong>{v}</strong></span></a>' for i, l, v, h in cards)
     return f'''<footer class="site-footer">
-  <div class="wrap foot">
-    <div class="foot-brand">
-      <img src="/img/logo.webp" alt="Elite Chippy &amp; Maintenance" width="180" height="73" loading="lazy">
-      <p>Quality carpentry, repairs and property maintenance across Melbourne. Residential and commercial.</p>
-      <a class="social" href="{SITE["facebook"]}" target="_blank" rel="noopener">{ic("fb")} Follow on Facebook</a>
+  <div class="wrap ft-top">
+    <div class="ft-brand">
+      <img src="/img/logo.webp" alt="Elite Chippy &amp; Maintenance" width="200" height="81" loading="lazy">
+      <p>Quality carpentry, repairs and property maintenance across Melbourne. Residential and commercial, by Ali, a qualified carpenter.</p>
     </div>
-    <div><h2 class="foot-h">Services</h2><ul>{svc}</ul></div>
-    <div><h2 class="foot-h">Elite Chippy</h2><ul>
-      <li><a href="/">Home</a></li><li><a href="/services/">All services</a></li><li><a href="/#before-after">Before and after</a></li>
-      <li><a href="/about/">About Ali</a></li><li><a href="/service-areas/">Service areas</a></li>
-      <li><a href="/contact/">Contact</a></li><li><a href="/contact/#book">Book a time</a></li></ul></div>
-    <div><h2 class="foot-h">Talk to Ali</h2><ul class="foot-contact">
-      <li><a href="{TEL}">{ic("phone")} {PH}</a></li>
-      <li><a href="mailto:{SITE["email"]}">{ic("mail")} <span>{EMAIL_WBR}</span></a></li>
-      <li><span>{ic("pin")} {SITE["area"]}</span></li></ul>
-    </div>
+    <div class="ft-cards">{cc}</div>
   </div>
-  <div class="wrap foot-base"><p>&copy; <span data-year>2026</span> Elite Chippy &amp; Maintenance. Melbourne, VIC.</p><p>Carpentry and maintenance, Melbourne</p></div>
-<a class="totop" href="#top" aria-label="Back to top"><svg class="totop-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="totop-p" cx="26" cy="26" r="23"/></svg>{ic("arrow-l", "i totop-i")}</a>
+  <div class="wrap ft-cols">
+    <div><h2 class="foot-h">Services</h2><ul class="ft-links ft-2col">{svc}</ul></div>
+    <div><h2 class="foot-h">Elite Chippy</h2><ul class="ft-links">
+      <li><a href="/">Home</a></li><li><a href="/services/">All Services</a></li><li><a href="/#before-after">Before and After</a></li>
+      <li><a href="/about/">About Ali</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+    <div class="ft-cta"><h2 class="foot-h">Ready When You Are</h2>
+      <p>Send the job with a few photos and get a free quote from Ali.</p>
+      {btn_quote()}
+      <a class="ft-book" href="/contact/#book">{ic("cal")} Or Book a Time</a></div>
+  </div>
+  <div class="ft-word" aria-hidden="true">ELITE CHIPPY</div>
+  <div class="wrap ft-base">
+    <p>&copy; <span data-year>2026</span> Elite Chippy &amp; Maintenance. Carpentry and maintenance, Melbourne VIC.</p>
+    <a class="ft-fb" href="{SITE["facebook"]}" target="_blank" rel="noopener" aria-label="Elite Chippy &amp; Maintenance on Facebook">{ic("fb")}</a>
+  </div>
 </footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg class="totop-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="totop-p" cx="26" cy="26" r="23"/></svg>{ic("arrow-l", "i totop-i")}</a>
 <div class="mobile-bar" aria-label="Quick contact">
   <a href="{TEL}" class="mb-call">{ic("phone")} Call</a>
   <a href="/contact/#quote" class="mb-quote" data-open="quote">Get Free Quote</a>
