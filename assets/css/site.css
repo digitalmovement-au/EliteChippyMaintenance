@@ -630,3 +630,9 @@ body.modal-open{overflow:hidden}
 ::selection{background:var(--timber);color:var(--on-gold)}
 .mobile-bar{background:var(--char)!important;border-top-color:#262626!important}
 .mb-call,.mb-cb{color:#fff;border-color:#3a3a3a!important}
+
+/* ---- CTA gold: metallic gradient from the current site's buttons ---- */
+:root{--gold-grad:linear-gradient(100deg,#b98a35 0%,#f6dc94 38%,#e2b453 62%,#a97a26 100%)}
+.btn-primary,.mb-quote,.menu-btn{background:var(--gold-grad);background-size:140% 100%;background-position:0 0;color:#120d03;border-color:transparent;
+  box-shadow:0 10px 30px -12px rgba(226,180,83,.55),inset 0 1px 0 rgba(255,255,255,.4);transition:background-position .5s var(--ease),transform .2s var(--ease),box-shadow .3s}
+.btn-primary:hover,.mb-quote:hover,.menu-btn:hover{background:var(--gold-grad);background-size:140% 100%;background-position:100% 0;box-shadow:0 14px 34px -12px rgba(226,180,83,.7),inset 0 1px 0 rgba(255,255,255,.45)}
