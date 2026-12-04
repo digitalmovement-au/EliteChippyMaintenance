@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "19"
+VER = "21"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -237,10 +237,6 @@ def header(active):
 def footer():
     svc = "".join(f'<li><a href="/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES)
     return f'''<footer class="site-footer">
-  <div class="wrap foot-top">
-    <p class="foot-big">Carpentry, repairs and maintenance across Melbourne. <a href="{TEL}">{PH}</a></p>
-    <div class="btns">{btn_quote()}</div>
-  </div>
   <div class="wrap foot">
     <div class="foot-brand">
       <img src="/img/logo.webp" alt="Elite Chippy &amp; Maintenance" width="180" height="73" loading="lazy">
@@ -600,13 +596,25 @@ def work_fx():
 </section>'''
 
 def quote_fx():
-    chips = "".join(f'<li>{ic("check")}{t}</li>' for t in ["Free, no-obligation quote", "Add up to 5 photos", "Goes straight to Ali"])
-    return f'''<section class="fx fx-dark fx-quote" id="quote" aria-labelledby="quote-h">
-  <div class="wrap">
-    {fx_head("Free Quote", 'What Is <span class="accent">the Job?</span>', "Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.", "quote-h")}
-    <ul class="fx-chips">{chips}</ul>
-    <div class="form-card fx-form">{quote_form("quote-form")}</div>
-    <p class="fx-note">Rather talk it through? Call Ali on <a href="{TEL}">{PH}</a>.</p>
+    perks = [("tag", "Free, no-obligation quote", "No cost and nothing to sign. Just a price for the job."),
+             ("camera", "Add up to 5 photos", "Photos help Ali quote accurately without a site visit first."),
+             ("shield", "Goes straight to Ali", "No call centre. Your job goes to the qualified carpenter doing the work.")]
+    pk = "".join(f'<li><span class="qx-ic">{ic(i)}</span><span><strong>{t}</strong><span>{d}</span></span></li>' for i, t, d in perks)
+    steps = "".join(f'<li><span>0{i}</span>{t}</li>' for i, t in enumerate(["Pick the job", "Answer a few questions", "Add photos", "Your details"], 1))
+    return f'''<section class="qx" id="quote" aria-labelledby="quote-h">
+  <div class="wrap qx-grid">
+    <div class="qx-copy">
+      {label("Free Quote")}
+      <h2 class="h-xl" id="quote-h">What Is <span class="accent">the Job?</span></h2>
+      <p class="qx-lead">Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.</p>
+      <ul class="qx-perks">{pk}</ul>
+      <ol class="qx-steps" aria-label="Four quick steps">{steps}</ol>
+      <a class="qx-call" href="{TEL}"><span class="qx-call-ic">{ic("phone")}</span><span><small>Rather talk it through?</small>Call Ali on {PH}</span></a>
+    </div>
+    <div class="qx-form-wrap">
+      <span class="qx-badge">{ic("tag")} Free Quote</span>
+      <div class="form-card qx-form">{quote_form("quote-form")}</div>
+    </div>
   </div>
 </section>'''
 

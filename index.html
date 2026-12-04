@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=19">
+<link rel="stylesheet" href="assets/css/site.css?v=21">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "GeneralContractor", "@id": "https://www.elitechippymaintenance.com.au/#business", "name": "Elite Chippy & Maintenance", "url": "https://www.elitechippymaintenance.com.au/", "logo": "https://www.elitechippymaintenance.com.au/img/logo.png", "image": "https://www.elitechippymaintenance.com.au/img/deck-shadesail.webp", "telephone": "+61428259463", "email": "elitechippymaintenance@hotmail.com", "founder": {"@type": "Person", "name": "Ali", "jobTitle": "Qualified carpenter"}, "address": {"@type": "PostalAddress", "addressLocality": "Melbourne", "addressRegion": "VIC", "addressCountry": "AU"}, "areaServed": {"@type": "City", "name": "Melbourne"}, "sameAs": ["https://www.facebook.com/people/Elite-Chippy-Maintenance/61596253949101/"], "description": "Qualified carpenter for decks, pergolas, doors and frames, fit-outs, repairs and maintenance across Melbourne. Residential and commercial.", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Carpentry services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Decks", "url": "https://www.elitechippymaintenance.com.au/decks/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pergolas", "url": "https://www.elitechippymaintenance.com.au/pergolas/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Doors and Frames", "url": "https://www.elitechippymaintenance.com.au/doors-and-frames/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior Fit-Outs", "url": "https://www.elitechippymaintenance.com.au/interior-fit-outs/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Repairs and Installations", "url": "https://www.elitechippymaintenance.com.au/repairs-and-installations/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "General Maintenance", "url": "https://www.elitechippymaintenance.com.au/property-maintenance/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Handyman", "url": "https://www.elitechippymaintenance.com.au/handyman/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Carpentry", "url": "https://www.elitechippymaintenance.com.au/commercial-carpentry/"}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are quotes free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Call Ali on 0428 259 463, or send the job through the quote form with a few photos."}}, {"@type": "Question", "name": "Is Ali a qualified carpenter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ali is a qualified carpenter, and does carpentry, repairs and property maintenance across Melbourne."}}, {"@type": "Question", "name": "Do you do commercial work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Residential and commercial: homes, rentals, shops and offices."}}, {"@type": "Question", "name": "What areas do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "Across Melbourne. If you are not sure whether your suburb is covered, call Ali and ask."}}, {"@type": "Question", "name": "How big or small a job will you take on?", "acceptedAnswer": {"@type": "Answer", "text": "From a sticking door or a run of damaged skirting to a new deck, pergola or fit-out. If it is carpentry or maintenance, ask."}}, {"@type": "Question", "name": "Can I book a time online?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick a day and a time of day on the contact page and Ali will confirm it with you."}}]}, {"@type": "WebSite", "name": "Elite Chippy & Maintenance", "url": "https://www.elitechippymaintenance.com.au/"}]}</script>
 </head>
 <body class="is-home has-banner" data-endpoint="api/send.php">
@@ -279,11 +279,19 @@
     </div>
   </div>
 </section>
-<section class="fx fx-dark fx-quote" id="quote" aria-labelledby="quote-h">
-  <div class="wrap">
-    <header class="fx-head"><p class="lbl">Free Quote</p><h2 class="h-xl" id="quote-h">What Is <span class="accent">the Job?</span></h2><p>Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.</p></header>
-    <ul class="fx-chips"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free, no-obligation quote</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Add up to 5 photos</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Goes straight to Ali</li></ul>
-    <div class="form-card fx-form"><form class="qf" id="quote-form" data-form="quote" novalidate enctype="multipart/form-data">
+<section class="qx" id="quote" aria-labelledby="quote-h">
+  <div class="wrap qx-grid">
+    <div class="qx-copy">
+      <p class="lbl">Free Quote</p>
+      <h2 class="h-xl" id="quote-h">What Is <span class="accent">the Job?</span></h2>
+      <p class="qx-lead">Pick one, answer a few quick questions and add a photo or two. It goes straight to Ali, and the quote is free.</p>
+      <ul class="qx-perks"><li><span class="qx-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><span><strong>Free, no-obligation quote</strong><span>No cost and nothing to sign. Just a price for the job.</span></span></li><li><span class="qx-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span><strong>Add up to 5 photos</strong><span>Photos help Ali quote accurately without a site visit first.</span></span></li><li><span class="qx-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Goes straight to Ali</strong><span>No call centre. Your job goes to the qualified carpenter doing the work.</span></span></li></ul>
+      <ol class="qx-steps" aria-label="Four quick steps"><li><span>01</span>Pick the job</li><li><span>02</span>Answer a few questions</li><li><span>03</span>Add photos</li><li><span>04</span>Your details</li></ol>
+      <a class="qx-call" href="tel:+61428259463"><span class="qx-call-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Rather talk it through?</small>Call Ali on 0428 259 463</span></a>
+    </div>
+    <div class="qx-form-wrap">
+      <span class="qx-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg> Free Quote</span>
+      <div class="form-card qx-form"><form class="qf" id="quote-form" data-form="quote" novalidate enctype="multipart/form-data">
   <input type="hidden" name="form_type" value="Quote request">
   <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <ol class="qf-progress" aria-hidden="true"><li class="on">Job</li><li>Details</li><li>Photos</li><li>You</li></ol>
@@ -321,15 +329,11 @@
   </fieldset>
   <div class="form-msg" role="status" aria-live="polite"></div>
 </form></div>
-    <p class="fx-note">Rather talk it through? Call Ali on <a href="tel:+61428259463">0428 259 463</a>.</p>
+    </div>
   </div>
 </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap foot-top">
-    <p class="foot-big">Carpentry, repairs and maintenance across Melbourne. <a href="tel:+61428259463">0428 259 463</a></p>
-    <div class="btns"><a href="contact/#quote" class="btn btn-primary" data-open="quote">Get Free Quote <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
   <div class="wrap foot">
     <div class="foot-brand">
       <img src="img/logo.webp" alt="Elite Chippy &amp; Maintenance" width="180" height="73" loading="lazy">
@@ -399,6 +403,6 @@
 </form>
   </div>
 </dialog>
-<script src="assets/js/site.js?v=19" defer></script>
+<script src="assets/js/site.js?v=21" defer></script>
 </body>
 </html>
