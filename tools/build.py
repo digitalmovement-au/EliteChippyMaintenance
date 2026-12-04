@@ -470,12 +470,11 @@ def before_after(n="02"):
     return f'''<section class="bx-sec" id="before-after" aria-labelledby="ba-h">
   <div class="wrap">
     <header class="bx-head">
-      <div>{label("From Ali's Own Photos")}<h2 class="h-xl" id="ba-h">Before and <span class="accent">After.</span></h2></div>
-      <div><p>Two jobs from the Elite Chippy &amp; Maintenance Facebook page. Drag the handle to compare.</p>
-        <a class="stk-link" href="{SITE["facebook"]}" target="_blank" rel="noopener">See More on Facebook {ic("arrow")}</a></div>
+      {label("From Ali's Own Photos")}
+      <h2 class="h-xl" id="ba-h">Before and <span class="accent">After.</span></h2>
+      <p>Two jobs from the Elite Chippy &amp; Maintenance Facebook page. Drag the handle to compare.</p>
     </header>
     <div class="bx-grid">{cards}</div>
-    {strip_cta("Got something that needs fixing?", "Send a photo of it. Ali will tell you what it needs and what it will cost.")}
   </div>
 </section>'''
 
