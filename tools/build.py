@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "26"
+VER = "27"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -484,7 +484,7 @@ def about_block(n="03"):
     four = "".join(f'<li><span class="f-n">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(FOUR, 1))
     return f'''<section class="sec sec-beige" aria-labelledby="about-h">
   <div class="wrap ab">
-    <figure class="ab-media">{img("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil", 1600, 1067)}
+    <figure class="ab-media">{img("/img/pencil-mark.webp", "Ali fixing deck boards with a nail gun", 1600, 1067)}
       <figcaption><span>Talk to Ali</span><a href="{TEL}"><strong>{PH}</strong></a></figcaption></figure>
     <div class="ab-copy">
       {label("About Elite Chippy &amp; Maintenance", n)}
@@ -512,8 +512,8 @@ def workmanship(n="05"):
              ("/img/fitout-joinery-800.webp", "Built-in joinery", 800, 1000, "", "Interior fit-outs"),
              ("/img/jobs/skirting-repair-after.webp", "Skirting repair by Ali", 724, 728, "Ali's job", "Wall and skirting repair"),
              ("/img/pergola-beams-800.webp", "Pergola beams", 800, 546, "", "Pergolas"),
-             ("/img/door-install-800.webp", "Door installation", 800, 533, "", "Doors and frames"),
-             ("/img/office-fitout-800.webp", "Office fit-out", 800, 533, "", "Commercial carpentry")]
+             ("/img/door-install-800.webp", "Cavity sliding door with frosted glass", 800, 533, "", "Doors and frames"),
+             ("/img/office-fitout-800.webp", "Wall framing on a large build", 800, 533, "", "Commercial carpentry")]
     li = "".join(f'<li class="wk-item">{img(s, a, w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
     return f'''<section class="sec" aria-labelledby="work-h">
   <div class="wrap wk-head">
@@ -556,10 +556,10 @@ def fx_head(lbl, title, text, hid):
     return f'<header class="fx-head">{label(lbl)}<h2 class="h-xl" id="{hid}">{title}</h2><p>{text}</p></header>'
 
 def about_fx(lbl="About Elite Chippy &amp; Maintenance", title='Ali, Qualified Carpenter <span class="accent">in Melbourne.</span>', text="Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses."):
-    panels = [("Qualified Carpenter", FOUR[0][1], "/img/pencil-mark.webp", "Marking a cut line on timber", "/about/", "More About Ali", ""),
-              ("Free Quotes", FOUR[1][1], "/img/tools-flatlay.webp", "Carpentry tools laid out", "/contact/#quote", "Get Free Quote", "quote"),
-              ("Homes and Businesses", FOUR[2][1], "/img/office-fitout.webp", "Office fit-out", "/services/", "See Services", ""),
-              ("Across Melbourne", FOUR[3][1], "/img/deck-verandah.webp", "Covered deck and verandah", "/service-areas/", "See Service Areas", "")]
+    panels = [("Qualified Carpenter", FOUR[0][1], "/img/pencil-mark.webp", "Ali fixing deck boards with a nail gun", "/about/", "More About Ali", ""),
+              ("Free Quotes", FOUR[1][1], "/img/tools-flatlay.webp", "Ali fitting a balustrade", "/contact/#quote", "Get Free Quote", "quote"),
+              ("Homes and Businesses", FOUR[2][1], "/img/office-fitout.webp", "Wall framing on a large build", "/services/", "See Services", ""),
+              ("Across Melbourne", FOUR[3][1], "/img/deck-verandah.webp", "Pergola rafters going up against a brick house", "/service-areas/", "See Service Areas", "")]
     li = ""
     for i, (t, d, src, alt, href, cta, op) in enumerate(panels, 1):
         attr = ' data-open="quote"' if op else ""
@@ -586,16 +586,16 @@ def how_fx():
 
 def work_fx():
     items = [("/img/jobs/entry-wall-after.webp", "New wall, frame and door by Ali", 552, 766, "Ali's job", "New wall, frame and door"),
-             ("/img/deck-shadesail-800.webp", "Timber deck", 800, 532, "", "Decks"),
-             ("/img/fitout-joinery-800.webp", "Built-in joinery", 800, 1000, "", "Interior fit-outs"),
+             ("/img/deck-shadesail-800.webp", "Hardwood deck with a spiral stair, built by Ali", 800, 800, "Ali's job", "Deck and spiral stair"),
+             ("/img/fitout-joinery-800.webp", "Interior wall framing by Ali", 800, 800, "Ali's job", "Interior framing"),
              ("/img/jobs/skirting-repair-after.webp", "Skirting repair by Ali", 724, 728, "Ali's job", "Wall and skirting repair"),
-             ("/img/pergola-beams-800.webp", "Pergola beams", 800, 546, "", "Pergolas"),
-             ("/img/door-install-800.webp", "Door installation", 800, 533, "", "Doors and frames"),
-             ("/img/office-fitout-800.webp", "Office fit-out", 800, 533, "", "Commercial carpentry")]
+             ("/img/pergola-beams-800.webp", "Roof trusses going up", 800, 800, "Ali's job", "Roof trusses"),
+             ("/img/door-install-800.webp", "Cavity sliding door with frosted glass", 800, 800, "Ali's job", "Cavity sliding door"),
+             ("/img/office-fitout-800.webp", "Wall framing on a large build", 800, 600, "Ali's job", "Framing")]
     li = "".join(f'<li class="wk-item">{img(s, a, w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
     dup = "".join(f'<li class="wk-item" aria-hidden="true">{img(s, "", w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
     return f'''<section class="fx fx-dark" aria-labelledby="work-h">
-  <div class="wrap">{fx_head("Workmanship", 'The Kind of Work <span class="accent">Ali Does.</span>', "Decks, pergolas, doors, fit-outs and repairs. Photos marked Ali's job are his own; the others are for illustration.", "work-h")}</div>
+  <div class="wrap">{fx_head("Workmanship", 'The Kind of Work <span class="accent">Ali Does.</span>', "Decks, pergolas, doors, framing and repairs, from Ali's own jobs across Melbourne.", "work-h")}</div>
   <div class="wk-marquee" aria-label="Photo gallery"><ul class="wk-track">{li}{dup}</ul></div>
 </section>'''
 
@@ -688,7 +688,6 @@ def included_fx(s):
         <figure class="ip-a">{img(g[0][0], g[0][1])}</figure>
         <figure class="ip-b">{img(g[1][0], g[1][1])}</figure>
         <figure class="ip-c">{img(g[2][0], g[2][1])}</figure>
-        <p class="ip-note">Photos are for illustration. Ali's own job photos will replace them.</p>
       </div>
     </div>
   </div>
@@ -735,7 +734,7 @@ def related(exclude):
 def build_home():
     body = f'''{hero_page("Qualified carpenter in Melbourne", '<span class="sr-only">Qualified carpenter in Melbourne. </span>Built right.<br><span class="accent">Fixed properly.</span>',
         "Decks, pergolas, doors and frames, interior fit-outs, repairs and maintenance for homes and businesses across Melbourne. Quotes are free.",
-        None, ("/img/deck-shadesail.webp", "Timber deck built beside a weatherboard home"), quick=True, home=True)}
+        None, ("/img/deck-shadesail.webp", "Hardwood deck with a spiral stair, built by Ali"), quick=True, home=True)}
 {trust()}
 {services_stack()}
 {before_after()}
@@ -751,7 +750,7 @@ def build_home():
 def build_services():
     body = f'''{hero_page("Residential and commercial", "Carpentry services across Melbourne",
         "Everything from a sticking door to a new deck and pergola, done by a qualified carpenter. Pick a service to see what is involved, or send the job for a free quote.",
-        [("Home", "/"), ("Services", None)], ("/img/deck-verandah.webp", "Covered timber deck and verandah"))}
+        [("Home", "/"), ("Services", None)], ("/img/deck-verandah.webp", "Pergola rafters going up against a brick house"))}
 {services_stack()}
 {how_fx()}
 {quote_fx()}'''
@@ -782,7 +781,7 @@ def build_about():
     links = "".join(f'<li><a href="/{s["slug"]}/"><span>{s["name"]}</span>{ic("arrow")}</a></li>' for s in SERVICES)
     body = f'''{hero_page("About Elite Chippy &amp; Maintenance", "Ali, qualified carpenter in Melbourne",
         "Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.",
-        [("Home", "/"), ("About Ali", None)], ("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil"))}
+        [("Home", "/"), ("About Ali", None)], ("/img/pencil-mark.webp", "Ali fixing deck boards with a nail gun"))}
 {about_fx("What You Can Count On", 'Four Things That <span class="accent">Do Not Change.</span>', "Residential and commercial carpentry, repairs and maintenance across Melbourne.")}
 {how_fx()}
 {svc_grid_fx(None, "What Ali Does", 'Carpentry, Repairs <span class="accent">and Maintenance.</span>', "Residential and commercial work across Melbourne.")}
@@ -838,7 +837,7 @@ def build_areas():
     links = "".join(f'<li><a href="/{s["slug"]}/"><span>{s["name"]} Melbourne</span>{ic("arrow")}</a></li>' for s in SERVICES)
     body = f'''{hero_page("Service areas", "Carpenter across Melbourne",
         "Ali works across Melbourne, residential and commercial. Not sure if your suburb is covered? Call Ali and ask.",
-        [("Home", "/"), ("Service areas", None)], ("/img/tools-flatlay.webp", "Carpentry tools laid out ready for a job"))}
+        [("Home", "/"), ("Service areas", None)], ("/img/tools-flatlay.webp", "Ali fitting a balustrade"))}
 {areas_fx()}
 {svc_grid_fx(None, "Services Across Melbourne", 'What <span class="accent">Ali Does.</span>', "Carpentry, repairs and property maintenance for homes, rentals, shops and offices, wherever you are in Melbourne.")}
 {quote_fx()}'''
