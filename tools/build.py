@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "2"
+VER = "3"
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -173,7 +173,7 @@ def header(active):
 </div></div>
 <header class="site-header" id="top">
   <div class="wrap hdr">
-    <a class="brand" href="/" aria-label="Elite Chippy &amp; Maintenance home"><img src="/img/logo-dark.webp" alt="Elite Chippy &amp; Maintenance" width="150" height="61"></a>
+    <a class="brand" href="/" aria-label="Elite Chippy &amp; Maintenance home"><img src="/img/logo.webp" alt="Elite Chippy &amp; Maintenance" width="150" height="61"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav-list">
         <li>{a("/", "Home", "home")}</li>
@@ -269,7 +269,7 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
 <meta property="og:image" content="{D}{og_img}">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f3ec">
+<meta name="theme-color" content="#121212">
 <meta name="geo.region" content="AU-VIC"><meta name="geo.placename" content="Melbourne">
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
