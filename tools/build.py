@@ -396,7 +396,7 @@ def about_block(n="03"):
     return f'''<section class="sec" aria-labelledby="about-h">
   <div class="wrap ab">
     <figure class="ab-media">{img("/img/pencil-mark.webp", "Marking a cut line on a timber board with a pencil", 1600, 1067)}
-      <figcaption><strong>Ali</strong><span>Qualified carpenter, Melbourne</span></figcaption></figure>
+      <figcaption><span>Talk to Ali</span><a href="{TEL}"><strong>{PH}</strong></a></figcaption></figure>
     <div class="ab-copy">
       {label("About Elite Chippy &amp; Maintenance", n)}
       <h2 class="h-lg" id="about-h">Ali, qualified carpenter in Melbourne</h2>
