@@ -389,5 +389,97 @@
     });
   });
 
+  /* ================= wow animations (all skipped for reduced motion) ================= */
+  (function () {
+    if (reduce) return;
+    var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // 1. split headings into words that rise into place
+    function split(el) {
+      if (el.getAttribute("data-split")) return; el.setAttribute("data-split", "1");
+      var n = 0;
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var parts = c.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+            parts.forEach(function (p) {
+              if (!p) return;
+              if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+              var o = document.createElement("span"); o.className = "w";
+              var i = document.createElement("span"); i.className = "wi"; i.textContent = p;
+              i.style.transitionDelay = (n++ * 55) + "ms"; o.appendChild(i); frag.appendChild(o);
+            });
+            c.parentNode.replaceChild(frag, c);
+          } else if (c.nodeType === 1 && !c.classList.contains("sr-only") && c.tagName !== "BR") walk(c);
+        });
+      })(el);
+      el.classList.add("split");
+    }
+    var heads = $$(".banner h1, .phero-plain h1, .h-lg, .cta .h-xl");
+    heads.forEach(split);
+    // banner headline plays on load
+    $$(".banner h1, .phero-plain h1").forEach(function (h) { requestAnimationFrame(function () { setTimeout(function () { h.classList.add("in"); }, 120); }); });
+
+    // 2. images wipe open; section headings rise; icons draw
+    $$(".ab-media, .sx-preview, .mosaic figure, .tile-img, .wk-item, .ba").forEach(function (el) { el.classList.add("wipe"); });
+    $$(".trust-list .i, .way-ic .i, .ticks .i").forEach(function (el) { el.classList.add("draw"); });
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    // a fully clipped element never "intersects", so watch the wrapper instead
+    var wio = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.__wipe.classList.add("in"); wio.unobserve(x.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    $$(".wipe").forEach(function (el) { var p = el.parentNode; p.__wipe = el; wio.observe(p); });
+    $$(".split, .draw, .sx-list li, .ba-tabs, .faq-item, .cta-in, .strip, .qb").forEach(function (el) {
+      if (el.matches(".banner h1, .phero-plain h1")) return;
+      if (el.matches(".sx-list li, .faq-item")) { el.classList.add("slide"); el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) * 60) + "ms"; }
+      if (el.matches(".cta-in, .strip, .qb")) el.classList.add("pop");
+      io.observe(el);
+    });
+
+    // 3. banner parallax + scroll progress bar
+    var bg = $(".banner-bg img"), bar = document.createElement("div");
+    bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+        if (bg && y < innerHeight * 1.2) bg.style.transform = "translate3d(0," + (y * 0.28) + "px,0) scale(1.08)";
+        ticking = false;
+      });
+    }, { passive: true });
+
+    if (!fine) return;
+    // 4. magnetic gold buttons
+    $$(".btn-primary").forEach(function (b) {
+      b.addEventListener("mousemove", function (e) {
+        var r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+        b.style.transform = "translate(" + (x * 0.18) + "px," + (y * 0.28) + "px)";
+      });
+      b.addEventListener("mouseleave", function () { b.style.transform = ""; });
+    });
+    // 5. 3D tilt on cards and gallery photos
+    $$(".tile, .wk-item, .sx-preview").forEach(function (c) {
+      c.classList.add("tilt");
+      c.addEventListener("mousemove", function (e) {
+        var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = "perspective(900px) rotateY(" + (px * 7) + "deg) rotateX(" + (-py * 7) + "deg) translateY(-4px)";
+        c.style.setProperty("--mx", (px + .5) * 100 + "%"); c.style.setProperty("--my", (py + .5) * 100 + "%");
+      });
+      c.addEventListener("mouseleave", function () { c.style.transform = ""; });
+    });
+    // 6. gold spotlight following the cursor on dark sections
+    $$(".sec-dark, .banner").forEach(function (s) {
+      s.classList.add("spot");
+      s.addEventListener("mousemove", function (e) {
+        var r = s.getBoundingClientRect();
+        s.style.setProperty("--sx", (e.clientX - r.left) + "px"); s.style.setProperty("--sy", (e.clientY - r.top) + "px");
+      });
+    });
+  })();
+
   onScroll();
 })();

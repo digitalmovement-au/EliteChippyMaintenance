@@ -480,7 +480,6 @@ button[disabled]{opacity:.6;cursor:progress}
 .modal-x:hover{background:var(--off)}
 .modal .h-md{margin-bottom:6px;padding-right:40px}
 .modal .muted{margin-bottom:24px}
-body.modal-open{overflow:hidden}
 .mobile-bar{display:none}
 
 /* reveal */
@@ -508,7 +507,6 @@ body.modal-open{overflow:hidden}
   .nav.open{transform:none;visibility:visible}
   body.nav-open .menu-btn .i-open{display:none}
   body.nav-open .menu-btn .i-close{display:block}
-  body.nav-open{overflow:hidden}
   .nav-list{flex-direction:column;align-items:stretch;gap:0}
   .nav-list>li{border-bottom:1px solid #262626}
   .sub{background:var(--char-2);border-color:#2a2a2a;color:#fff}
@@ -699,3 +697,94 @@ body.modal-open{overflow:hidden}
 .mb-call{background:#262626;border-color:#262626!important}
 .mobile-bar{grid-template-columns:1fr 1.6fr!important}
 .area-b .btn{margin-top:2px}
+
+/* ================= wow animations ================= */
+/* banner: zoom-in on wrapper, parallax on image (JS) */
+.banner-bg{animation:bannerZoom 2.2s var(--ease) both;overflow:hidden}
+.banner-bg img{animation:none;transform:scale(1.08);will-change:transform}
+@keyframes bannerZoom{from{transform:scale(1.12);filter:brightness(.4)}to{transform:none;filter:none}}
+
+/* words rising out of a mask */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .wi{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.15,1)}
+.split.in .wi{transform:none}
+.banner .accent .wi,.phero-card .accent .wi{background:linear-gradient(100deg,#f9c14a 0%,#fbd36e 30%,#fff4cf 50%,#fbd36e 70%,#f6a92c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldsweep 5s 1.4s ease-in-out infinite}
+.banner .accent{background:none;-webkit-background-clip:initial;background-clip:initial;color:inherit}
+@keyframes goldsweep{0%,40%{background-position:100% 0}80%,100%{background-position:0 0}}
+
+/* banner supporting elements stagger in */
+.banner .crumbs,.banner .lbl,.banner .lead,.banner .btns,.banner-trust{animation:rise .9s var(--ease) both}
+.banner .lbl{animation-delay:.05s}.banner .lead{animation-delay:.55s}.banner .btns{animation-delay:.7s}.banner-trust{animation-delay:.85s}
+.banner-form{animation:formIn 1.1s .45s cubic-bezier(.2,.8,.15,1) both}
+@keyframes formIn{from{opacity:0;transform:translateX(60px) rotateY(-8deg)}to{opacity:1;transform:none}}
+.banner-in{perspective:1200px}
+
+/* gold sheen sweeping across primary CTAs */
+.btn-primary,.mb-quote{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after,.mb-quote::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sheen 4.5s 2s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.btn-primary{transition:background-position .5s var(--ease),transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+
+/* image wipe reveal */
+.wipe{clip-path:inset(100% 0 0 0 round var(--r-lg));transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.wipe.in{clip-path:inset(0 0 0 0 round var(--r-lg))}
+.wipe img{transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.wipe.in img{transform:scale(1)}
+.tile-img.wipe{clip-path:inset(100% 0 0 0);}
+.tile-img.wipe.in{clip-path:inset(0)}
+.ba.wipe img{transform:none}
+
+/* icons draw themselves */
+.draw path,.draw circle,.draw rect{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.4s .2s ease}
+.draw.in path,.draw.in circle,.draw.in rect{stroke-dashoffset:0}
+
+/* list rows slide in, panels pop */
+.slide{opacity:0;transform:translateX(40px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.faq-item.slide{transform:translateY(20px)}
+.slide.in{opacity:1;transform:none}
+.pop{opacity:0;transform:scale(.96) translateY(24px);transition:opacity .9s var(--ease),transform .9s cubic-bezier(.2,.8,.15,1)}
+.pop.in{opacity:1;transform:none}
+.ba-tabs{opacity:0;transform:translateY(16px);transition:all .8s var(--ease)}
+.ba-tabs.in{opacity:1;transform:none}
+
+/* gold CTA band: slow moving gradient + spinning ring */
+.cta-in{background-size:200% 200%!important;animation:bandshift 10s ease-in-out infinite}
+@keyframes bandshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.cta-in::after{animation:spin 30s linear infinite}
+.cta-in::before{content:"";position:absolute;left:-80px;bottom:-140px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(255,255,255,.14);animation:spin 40s linear infinite reverse;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* tilt cards: glare */
+.tilt{transition:transform .25s ease-out,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.tile.tilt::after,.wk-item.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.tile{position:relative}
+.tile.tilt:hover::after,.wk-item.tilt:hover::before{opacity:1}
+
+/* cursor spotlight on dark sections */
+.spot{position:relative}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--sx,-999px) var(--sy,-999px),rgba(249,193,74,.10),transparent 60%);pointer-events:none;z-index:1;transition:opacity .3s}
+.banner.spot::before{z-index:0}
+.sec-dark.spot>.wrap{position:relative;z-index:2}
+
+/* step dots pulse when reached */
+.step.on .step-dot{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(249,193,74,.5)}70%{box-shadow:0 0 0 14px rgba(249,193,74,0)}100%{box-shadow:0 0 0 0 rgba(249,193,74,0)}}
+
+/* scroll progress */
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:100;background:var(--gold-grad);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* services index arrow bounce & number flip */
+.sx-row:hover .sx-n{animation:flip .5s ease}
+@keyframes flip{50%{transform:translateY(-6px);opacity:.4}}
+
+@media (prefers-reduced-motion:reduce){
+  .split .wi{transform:none}
+  .wipe{clip-path:none}.wipe img{transform:none}
+  .slide,.pop,.ba-tabs{opacity:1;transform:none}
+  .progress{display:none}
+}
+.wipe.tilt{transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform .25s ease-out,box-shadow .35s}
+.split .w{padding-bottom:.16em;margin-bottom:-.16em}
+@media (max-width:1020px){.has-banner .site-header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none}}
+html{overflow-x:clip}
+html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
