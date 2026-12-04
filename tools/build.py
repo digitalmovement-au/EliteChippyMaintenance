@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "10"
+VER = "11"
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -395,7 +395,7 @@ def services_stack():
       <p>For homes, rentals, shops and offices across Melbourne. Pick a service to see what is involved, or send the lot through for a free quote.</p>
     </header>
     <ol class="stack">{cards}</ol>
-    {strip_cta("Not sure which one it is?", "Describe the job and add a photo. Ali will work out what it needs and quote it.", True)}
+    {strip_cta("Not sure which one it is?", "Describe the job and add a photo. Ali will work out what it needs and quote it.")}
   </div>
 </section>'''
 
