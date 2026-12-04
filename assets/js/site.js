@@ -295,7 +295,7 @@
       fd.set("job", jobInput ? jobInput.closest("label").querySelector(".pick-l").textContent : "");
       photos.forEach(function (f, i) { fd.append("photos[]", f, f.name || "photo-" + (i + 1) + ".jpg"); });
       send(form, fd, $("button[type=submit]", form), function () {
-        done(form, "Request sent", "Sent to Ali. He'll look over the job and get back to you with a free quote.");
+        done(form, "Request Sent", "Sent to Ali. He'll look over the job and get back to you with a free quote.");
       });
     });
 
@@ -316,7 +316,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault(); if (!validate(form)) return;
       send(form, new FormData(form), $("button[type=submit]", form), function () {
-        done(form, "Request sent", form.getAttribute("data-done") || "Sent to Ali. He'll call you back as soon as he can.");
+        done(form, "Request Sent", form.getAttribute("data-done") || "Sent to Ali. He'll call you back as soon as he can.");
       });
     });
     form._reset = function () {
@@ -342,7 +342,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault(); if (!validate(form)) return;
       send(form, new FormData(form), $("button[type=submit]", form), function () {
-        done(form, "Request sent", "Sent to Ali. He'll confirm the time with you.");
+        done(form, "Request Sent", "Sent to Ali. He'll confirm the time with you.");
       });
     });
   });

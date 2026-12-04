@@ -895,3 +895,5 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .stk-dark .stk-p{color:var(--muted)}
 .stk-dark .stk-link{color:var(--gold-ink)}
 .stk-img{background:var(--beige)}
+
+.tb-t strong.tb-t-h{display:block}

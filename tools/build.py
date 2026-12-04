@@ -8,7 +8,44 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "11"
+VER = "12"
+
+SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
+def tc_text(t, state):
+    """Title-case plain text. state[0] True = next word starts a title/sentence."""
+    out = []
+    for tok in re.split(r"(\s+)", t):
+        if not tok or tok.isspace(): out.append(tok); continue
+        core = tok.lstrip("\"'(“‘")
+        lead = tok[:len(tok) - len(core)]
+        if core and core[0].isalpha() and not core.startswith("&"):
+            low = core.lower().rstrip(".,!?:;")
+            if state[0] or low not in SMALL:
+                core = "-".join(p[:1].upper() + p[1:] if p else p for p in core.split("-"))
+        out.append(lead + core)
+        state[0] = bool(re.search(r"[.!?:]$", tok))
+    return "".join(out)
+
+def title_case_html(inner):
+    parts = re.split(r"(<[^>]+>)", inner)
+    words = [i for i, x in enumerate(parts) if not x.startswith("<") and x.strip()]
+    state = [True]
+    for i in words: parts[i] = tc_text(parts[i], state)
+    # last word always capitalised
+    if words:
+        j = words[-1]; m = re.search(r"([A-Za-z][\w'-]*)([^\w]*)$", parts[j].rstrip())
+        if m: parts[j] = parts[j][:m.start(1)] + m.group(1)[:1].upper() + m.group(1)[1:] + parts[j][m.end(1):]
+    return "".join(parts)
+
+def title_case_headings(doc):
+    def rep(m):
+        if "faq-q" in m.group(2): return m.group(0)
+        return m.group(1) + title_case_html(m.group(2)) + m.group(3)
+    doc = re.sub(r"(<h[1-4][^>]*>)(.*?)(</h[1-4]>)", rep, doc, flags=re.S)
+    doc = re.sub(r'(<legend[^>]*>)(.*?)(</legend>)', rep, doc, flags=re.S)
+    doc = re.sub(r'(<(?:strong|span) class="(?:tb-t-h|wk-cap|tile-name)"[^>]*>)(.*?)(</(?:strong|span)>)', rep, doc, flags=re.S)
+    doc = re.sub(r'(<button class="ba-tab"[^>]*>)(.*?)(</button>)', rep, doc, flags=re.S)
+    return doc
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
@@ -280,6 +317,7 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
 </body>
 </html>
 '''
+    doc = title_case_headings(doc)
     return relativise(doc, "../" * depth, path == "/404.html")
 
 # ---------------------------------------------------------------- blocks
@@ -315,7 +353,7 @@ def hero_form(job=""):
 
 def hero_page(eb, h1, intro, crumb_items, image, quick=False, home=False, job=""):
     h = f'<h1 class="{"h-hero" if home else "h-xl"}">{h1}</h1>'
-    trust_ul = "" if home else '<ul class="banner-trust">' + "".join(f'<li>{ic("check")}{x}</li>' for x in ["Qualified carpenter", "Residential and commercial", "Free quotes"]) + "</ul>"
+    trust_ul = "" if home else '<ul class="banner-trust">' + "".join(f'<li>{ic("check")}{x}</li>' for x in ["Qualified Carpenter", "Residential and Commercial", "Free Quotes"]) + "</ul>"
     return f'''<section class="banner{' banner-home' if home else ''}">
   <div class="banner-bg">{img(image[0], image[1], 1600, 1067, eager=True)}</div>
   <div class="wrap banner-in">
@@ -348,7 +386,7 @@ def trust():
              ("home", "Residential and commercial", "Homes, rentals, shops and offices"),
              ("tag", "Free quotes", "Send a few photos and get a price"),
              ("pin", "Across Melbourne", "Inner, north, east, south-east, bayside and west")]
-    li = "".join(f'<li class="tb-item"><span class="tb-ic">{ic(i)}</span><span class="tb-t"><strong>{t}</strong><span>{d}</span></span></li>' for i, t, d in items)
+    li = "".join(f'<li class="tb-item"><span class="tb-ic">{ic(i)}</span><span class="tb-t"><strong class="tb-t-h">{t}</strong><span>{d}</span></span></li>' for i, t, d in items)
     return f'<section class="tbar" aria-label="Why Elite Chippy"><div class="wrap"><ul class="tb">{li}</ul></div></section>'
 
 def services_index(title="Carpentry and maintenance, start to finish", intro="For homes, rentals, shops and offices across Melbourne. Pick a service to see what is involved, or send the lot through for a free quote.", eb="Residential and commercial carpentry, Melbourne", h_tag="h2"):

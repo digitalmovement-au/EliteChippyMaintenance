@@ -59,7 +59,7 @@ SERVICES = [
                  ("Do I need a permit for a pergola?", "Some pergolas need one, depending on their size and position. Ask Ali when you get your free quote.")],
     },
     {
-        "slug": "doors-and-frames", "key": "doors", "name": "Doors and frames", "pick": "Doors or frames",
+        "slug": "doors-and-frames", "key": "doors", "name": "Doors and Frames", "pick": "Doors or frames",
         "short": "New doors hung, frames fitted, sticking doors fixed.",
         "card": "/img/door-install-800.webp",
         "title": "Door installation Melbourne | Elite Chippy & Maintenance",
@@ -81,7 +81,7 @@ SERVICES = [
                  ("Do you fit new door frames?", "Yes, new frames and jambs for new openings, and replacements for damaged ones.")],
     },
     {
-        "slug": "interior-fit-outs", "key": "fitout", "name": "Interior fit-outs", "pick": "An interior fit-out",
+        "slug": "interior-fit-outs", "key": "fitout", "name": "Interior Fit-Outs", "pick": "An interior fit-out",
         "short": "Walls, built-ins, shelving and trims.",
         "card": "/img/fitout-joinery-800.webp",
         "title": "Interior fit-outs Melbourne | Elite Chippy & Maintenance",
@@ -102,7 +102,7 @@ SERVICES = [
                  ("Do you do commercial fit-outs?", "Yes. Shops and offices as well as homes. See <a href=\"/commercial-carpentry/\">commercial carpentry</a> for more.")],
     },
     {
-        "slug": "repairs-and-installations", "key": "repairs", "name": "Repairs and installations", "pick": "Repairs or installs",
+        "slug": "repairs-and-installations", "key": "repairs", "name": "Repairs and Installations", "pick": "Repairs or installs",
         "short": "Skirting, doors, steps, windows and fixtures.",
         "card": "/img/repair-window-800.webp",
         "title": "Carpentry repairs Melbourne | Elite Chippy & Maintenance",
@@ -123,7 +123,7 @@ SERVICES = [
                  ("Can I just send photos?", "Yes. The quote form takes up to five photos, which is often enough to quote a repair.")],
     },
     {
-        "slug": "property-maintenance", "key": "maintenance", "name": "General maintenance", "pick": "General maintenance",
+        "slug": "property-maintenance", "key": "maintenance", "name": "General Maintenance", "pick": "General maintenance",
         "short": "Ongoing upkeep for homes, rentals and businesses.",
         "card": "/img/tools-flatlay-800.webp",
         "title": "Property maintenance Melbourne | Elite Chippy & Maintenance",
@@ -164,7 +164,7 @@ SERVICES = [
         "faqs": [("Can I give you a list of small jobs?", "Yes, that is the best way. Put every job in one request so they can be done together.")],
     },
     {
-        "slug": "commercial-carpentry", "key": "commercial", "name": "Commercial carpentry", "pick": "Commercial work",
+        "slug": "commercial-carpentry", "key": "commercial", "name": "Commercial Carpentry", "pick": "Commercial work",
         "short": "Fit-outs, partitions, doors and maintenance for businesses.",
         "card": "/img/office-fitout-800.webp",
         "title": "Commercial carpentry Melbourne | Elite Chippy & Maintenance",
