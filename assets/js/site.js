@@ -494,7 +494,7 @@
         var top = parseFloat(getComputedStyle(c).top) || 0, h = c.offsetHeight;
         var p = (top + h - next.getBoundingClientRect().top) / h; p = Math.max(0, Math.min(1, p));
         c.style.transform = "scale(" + (1 - p * 0.06) + ")";
-        c.style.filter = "brightness(" + (1 - p * 0.12) + ")";
+        c.style.filter = "brightness(" + (1 - p * 0.35) + ")";
       });
     }
     window.addEventListener("scroll", function () { if (!raf) { raf = true; requestAnimationFrame(upd); } }, { passive: true });
