@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "27"
+VER = "28"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -320,6 +320,7 @@ def page(path, title, meta, active, body, schema=(), og_img="/img/deck-shadesail
 </html>
 '''
     doc = title_case_headings(doc)
+    doc = re.sub(r'(/img/[^"?]+\.(?:webp|png))"', r'\1?v=' + VER + '"', doc)  # cache-bust images
     return relativise(doc, "../" * depth, path == "/404.html")
 
 # ---------------------------------------------------------------- blocks
