@@ -2,7 +2,7 @@
 """Builds the static site into the repo root. Run: python3 tools/build.py
 Copy lives in tools/content.py; layouts are below."""
 import json, os, html, re
-from content import SITE, SERVICES, PICKS, HOW, FOUR, HOME_FAQS, AREAS, JOBS
+from content import SITE, SERVICES, PICKS, HOW, FOUR, HOME_FAQS, AREAS, JOBS, REVIEWS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
@@ -675,9 +675,12 @@ STOCK_GALLERY = {"deck-cutting-800", "deck-coast-800", "deck-patio-800", "door-f
 
 def included_fx(s):
     g = s["gallery"]
-    note = '<p class="ip-note">Some photos are for illustration.</p>' if any(x[0].split("/")[-1][:-5] in STOCK_GALLERY for x in g) else ""
+    # Up to two photos, Ali's own first
+    own = [x for x in g if x[0].split("/")[-1][:-5] not in STOCK_GALLERY]
+    pics = (own + [x for x in g if x not in own])[:2]
     ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in s["included"])
     paras = "".join(f"<p>{p}</p>" for p in s["paras"])
+    figs = "".join(f'<figure>{img(src, alt)}</figure>' for src, alt in pics)
     return f'''<section class="fx fx-light" aria-labelledby="inc-h">
   <div class="wrap">
     {fx_head("What Is Included", accent_last(s["h2"]), s["intro"], "inc-h")}
@@ -689,12 +692,25 @@ def included_fx(s):
         <div class="prose">{paras}</div>
         <div class="stk-btns">{btn_quote(job=s["key"])}<a class="stk-link" href="/contact/#book">{ic("cal")} Book a Time</a></div>
       </div>
-      <div class="inc-photos">
-        <figure class="ip-a">{img(g[0][0], g[0][1])}</figure>
-        <figure class="ip-b">{img(g[1][0], g[1][1])}</figure>
-        <figure class="ip-c">{img(g[2][0], g[2][1])}</figure>
-        {note}
-      </div>
+      <div class="inc-photos">{figs}</div>
+    </div>
+  </div>
+</section>'''
+
+def reviews_fx():
+    feat, rest = REVIEWS[0], REVIEWS[1:]
+    q = '<svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.3 2.2 19 0l2 5.4C13.8 7.3 10.6 11.5 10.4 17H19v19zm27 0V22C27 9.5 33.3 2.2 46 0l2 5.4C40.8 7.3 37.6 11.5 37.4 17H46v19z"/></svg>'
+    small = "".join(f'''<li class="rv-item"><blockquote><p>{esc(r["text"])}</p></blockquote><p class="rv-by">{esc(r["name"])}</p></li>''' for r in rest)
+    return f'''<section class="fx fx-light rv-sec" aria-labelledby="rv-h">
+  <div class="wrap">
+    {fx_head("Reviews", 'In Their <span class="accent">Own Words.</span>', "What people have said after Ali has been through.", "rv-h")}
+    <div class="rv-grid">
+      <figure class="rv-feat">
+        {q}
+        <blockquote><p>{esc(feat["text"])}</p></blockquote>
+        <figcaption><span class="rv-line"></span>{esc(feat["name"])}</figcaption>
+      </figure>
+      <ul class="rv-list">{small}</ul>
     </div>
   </div>
 </section>'''
@@ -742,6 +758,7 @@ def build_home():
         "Decks, pergolas, doors and frames, interior fit-outs, repairs and maintenance for homes and businesses across Melbourne. Quotes are free.",
         None, ("/img/stock/deck-shadesail.webp", "Timber deck built beside a weatherboard home"), quick=True, home=True)}
 {trust()}
+{reviews_fx()}
 {services_stack()}
 {before_after()}
 {about_fx()}
