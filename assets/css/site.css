@@ -1318,8 +1318,9 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .inc-grid{align-items:stretch}
 .inc-photos{display:grid;grid-template-columns:1fr;grid-template-rows:1.35fr 1fr;gap:14px;min-height:560px}
 .inc-photos:has(figure:only-child){grid-template-rows:1fr}
-.inc-photos figure{min-height:0;height:100%}
-@media (max-width:1100px){.inc-photos{min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:none}.inc-photos figure{aspect-ratio:4/3;height:auto}.inc-photos:has(figure:only-child){grid-template-columns:1fr}}
+.inc-photos figure{min-height:0;height:auto;position:relative}
+.inc-photos figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:1100px){.inc-photos{min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:none}.inc-photos figure{aspect-ratio:4/3}.inc-photos:has(figure:only-child){grid-template-columns:1fr}}
 @media (max-width:640px){.inc-photos{grid-template-columns:1fr;grid-template-rows:none}}
 
 /* ---- home: reviews ---- */
