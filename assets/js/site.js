@@ -461,6 +461,12 @@
   /* ---------- reviews: read more ---------- */
   (function () {
     var m = $(".rv-marquee"); if (!m) return;
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { m.classList.add("is-live"); seen.disconnect(); }
+      }, { threshold: 0.5 });
+      seen.observe(m);
+    } else m.classList.add("is-live");
     m.addEventListener("click", function (e) {
       var b = e.target.closest(".rv-more"); if (!b) return;
       var card = b.closest(".rv-card"), open = !card.classList.contains("is-open");

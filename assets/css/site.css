@@ -1061,7 +1061,7 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 }
 
 /* ================= Workmanship: auto-scrolling gallery (left to right) ================= */
-.wk-marquee{position:relative;z-index:2;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wk-marquee{position:relative;z-index:2;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 94%,transparent)}
 .wk-track{display:flex;gap:18px;width:max-content;padding-right:18px;animation:wkmove 70s linear infinite}
 .wk-marquee:hover .wk-track{animation-play-state:paused}
 @keyframes wkmove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
@@ -1326,22 +1326,23 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 /* ---- home: reviews (scrolling right to left) ---- */
 .tbar:has(+ .rv-sec){padding-bottom:clamp(48px,5vw,72px)}
 .rv-marquee{position:relative;z-index:2;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.rv-track{display:flex;width:max-content;gap:22px;padding:10px 0 30px;animation:rvscroll 55s linear infinite}
-.rv-marquee:hover .rv-track,.rv-marquee:focus-within .rv-track{animation-play-state:paused}
-@keyframes rvscroll{to{transform:translateX(calc(-50% - 11px))}}
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 94%,transparent)}
+.rv-track{display:flex;width:max-content;gap:22px;padding:10px 0 30px;transform:translateX(var(--rv-pad))}
+.rv-marquee{--rv-pad:max(20px,calc((100vw - var(--wrap)) / 2 + 24px))}
+.rv-marquee.is-live .rv-track{animation:rvscroll 75s linear 4s infinite}
+.rv-marquee.is-live:hover .rv-track,.rv-marquee.is-live:focus-within .rv-track,.rv-marquee.is-live.is-paused .rv-track{animation-play-state:paused}
+@keyframes rvscroll{from{transform:translateX(var(--rv-pad))}to{transform:translateX(calc(var(--rv-pad) - 50% - 11px))}}
 .rv-card{flex:none;width:clamp(290px,28vw,400px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;box-shadow:0 24px 50px -30px rgba(18,18,18,.25)}
 .rv-q{width:38px;height:29px;fill:var(--timber);margin-bottom:18px;flex:none}
 .rv-card blockquote{margin:0 0 22px;min-height:calc(1.02rem * 1.6 * 5)}
 .rv-card blockquote p{margin:0;font-size:1.02rem;line-height:1.6;color:#3a3732}
 .rv-by{display:flex;align-items:center;gap:12px;margin:auto 0 0;font-family:var(--f-h);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
 .rv-line{width:32px;height:2px;background:var(--gold-grad)}
-@media (prefers-reduced-motion:reduce){.rv-track{animation:none}.rv-marquee{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.rv-marquee.is-live .rv-track{animation:none}.rv-marquee{overflow-x:auto}}
 .rv-track{align-items:flex-start}
 .rv-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
 .rv-card.is-open .rv-t{display:block;-webkit-line-clamp:unset;overflow:visible}
 .rv-more{align-self:flex-start;background:none;border:0;padding:0;margin:0;font:inherit;font-family:var(--f-h);font-weight:800;font-size:.85rem;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rv-more:hover{color:var(--ink)}
-.rv-marquee.is-paused .rv-track{animation-play-state:paused}
 .rv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
 .rv-foot .rv-by{margin:0}
