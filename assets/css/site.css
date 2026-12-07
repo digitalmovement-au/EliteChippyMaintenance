@@ -1581,3 +1581,14 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .bk-details{text-align:left}
 }
 @media (max-width:768px){.ft-cta p,.ft-brand p{margin-left:auto;margin-right:auto}}
+
+/* mobile footer: tighter bottom, page ends at the copyright line */
+@media (max-width:768px){
+  .ft-cols{padding-bottom:24px!important}
+  .ft-base{padding:16px 0 20px!important;gap:10px}
+  .site-footer{padding-bottom:0!important}
+}
+@media (max-width:1020px){
+  .mobile-bar,.totop{transition:opacity .3s,visibility .3s,transform .3s}
+  .at-end .mobile-bar,.at-end .totop{opacity:0;visibility:hidden;pointer-events:none}
+}

@@ -552,5 +552,11 @@
     b.addEventListener("click", function () { m.classList.add("rv-all"); b.setAttribute("aria-expanded", "true"); b.hidden = true; });
   })();
 
+  /* ---------- hide floating buttons once the copyright line is in view ---------- */
+  (function () {
+    var end = $(".ft-base"); if (!end || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en) { document.body.classList.toggle("at-end", en[0].isIntersecting); }, { threshold: 0.2 }).observe(end);
+  })();
+
   onScroll();
 })();

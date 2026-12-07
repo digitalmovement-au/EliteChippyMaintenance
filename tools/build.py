@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "58"
+VER = "59"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -217,13 +217,13 @@ def header(active):
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav-list">
         <li>{a("/", "Home", "home")}</li>
+        <li>{a("/about/", "About", "about")}</li>
         <li class="has-sub">
           <a href="/services/"{svc_cur}>Services</a>
           <button class="sub-toggle" aria-expanded="false" aria-controls="sub-services" aria-label="Show services">{ic("chev")}</button>
           <div class="sub" id="sub-services"><ul class="sub-grid">{svc}</ul>
             <div class="sub-foot"><a href="/services/">All Services {ic("arrow")}</a><a href="/service-areas/">Areas We Cover {ic("arrow")}</a></div></div>
         </li>
-        <li>{a("/about/", "About", "about")}</li>
         <li>{a("/service-areas/", "Service Areas", "areas")}</li>
         <li>{a("/contact/", "Contact", "contact")}</li>
       </ul>
@@ -251,8 +251,8 @@ def footer():
     </div>
     <div><h2 class="foot-h">Services</h2><ul class="ft-links ft-2col">{svc}</ul></div>
     <div><h2 class="foot-h">Elite Chippy</h2><ul class="ft-links">
-      <li><a href="/">Home</a></li><li><a href="/services/">All Services</a></li><li><a href="/#before-after">Before and After</a></li>
-      <li><a href="/about/">About Ali</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <li><a href="/">Home</a></li><li><a href="/about/">About Ali</a></li><li><a href="/services/">All Services</a></li><li><a href="/#before-after">Before and After</a></li>
+      <li><a href="/service-areas/">Service Areas</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     <div class="ft-cta"><h2 class="foot-h">Ready When You Are</h2>
       <p>Send the job with a few photos and get a free quote from Ali.</p>
       {btn_quote()}
