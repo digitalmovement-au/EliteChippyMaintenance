@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "40"
+VER = "41"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -579,7 +579,7 @@ def how_fx():
     return f'''<section class="fx fx-light how" aria-labelledby="how-h">
   <div class="wrap">
     {fx_head("How It Works", 'Measure Twice, <span class="accent">Cut Once.</span>', "From the first message to the finished job, here is how Ali works.", "how-h")}
-    <div class="fx-steps-wrap"><div class="ruler" aria-hidden="true"><div class="ruler-fill"></div></div><ol class="steps fx-steps">{steps}</ol></div>
+    <div class="fx-steps-wrap"><div class="tape" aria-hidden="true"><div class="tape-track"><div class="tape-blade"><span class="tape-hook"></span></div></div><div class="tape-case"><span class="tape-reel"></span></div><span class="tape-mark" style="--m:0"><b>01</b></span><span class="tape-mark" style="--m:1"><b>02</b></span><span class="tape-mark" style="--m:2"><b>03</b></span><span class="tape-mark" style="--m:3"><b>04</b></span></div><ol class="steps fx-steps">{steps}</ol></div>
     <div class="fx-btns">{btn_quote()}</div>
   </div>
 </section>'''
@@ -673,13 +673,9 @@ STOCK_GALLERY = {"deck-cutting-800", "deck-coast-800", "deck-patio-800", "door-f
                  "fitout-cabinet-800", "room-trim-800", "tool-belt-800", "office-open-800"}
 
 def included_fx(s):
-    g = s["gallery"]
-    # Up to two photos, Ali's own first
-    own = [x for x in g if x[0].split("/")[-1][:-5] not in STOCK_GALLERY]
-    pics = (own + [x for x in g if x not in own])[:2]
+    ph = s["photo"]
     ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in s["included"])
     paras = "".join(f"<p>{p}</p>" for p in s["paras"])
-    figs = "".join(f'<figure>{img(src, alt)}</figure>' for src, alt in pics)
     return f'''<section class="fx fx-light" aria-labelledby="inc-h">
   <div class="wrap">
     {fx_head("What Is Included", accent_last(s["h2"]), s["intro"], "inc-h")}
@@ -691,7 +687,7 @@ def included_fx(s):
         <div class="prose">{paras}</div>
         <div class="stk-btns">{btn_quote(job=s["key"])}<a class="stk-link" href="/contact/#book">{ic("cal")} Book a Time</a></div>
       </div>
-      <div class="inc-photos">{figs}</div>
+      <figure class="inc-frame">{img(ph[0], ph[1], ph[2], ph[3])}</figure>
     </div>
   </div>
 </section>'''

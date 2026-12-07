@@ -81,7 +81,13 @@
       var rc = sec.getBoundingClientRect(), vh = window.innerHeight;
       var p = Math.min(1, Math.max(0, (vh * 0.85 - rc.top) / (rc.height * 0.75)));
       var fill = $(".ruler-fill", sec); if (fill) fill.style.setProperty("--p", (p * 100).toFixed(1) + "%");
-      $$(".step", sec).forEach(function (s, i) { s.classList.toggle("on", p >= (i + 0.5) / 4.2 || reduce); });
+      var tape = $(".tape", sec);
+      if (tape) {
+        var t = reduce ? 1 : p;
+        tape.style.setProperty("--t", t.toFixed(4));
+        $$(".step", sec).forEach(function (s, i) { s.classList.toggle("on", t >= i / 3 - 0.01); });
+        $$(".tape-mark", sec).forEach(function (m, i) { m.classList.toggle("on", t >= i / 3 - 0.01); });
+      } else $$(".step", sec).forEach(function (s, i) { s.classList.toggle("on", p >= (i + 0.5) / 4.2 || reduce); });
     });
   }
 
