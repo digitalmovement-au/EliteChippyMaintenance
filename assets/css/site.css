@@ -1329,7 +1329,7 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 94%,transparent)}
 .rv-track{display:flex;width:max-content;gap:22px;padding:10px 0 30px;transform:translateX(var(--rv-pad))}
 .rv-marquee{--rv-pad:max(20px,calc((100vw - var(--wrap)) / 2 + 24px))}
-.rv-marquee.is-live .rv-track{animation:rvscroll 75s linear 4s infinite}
+.rv-marquee.is-live .rv-track{animation:rvscroll 75s linear infinite}
 .rv-marquee.is-live:hover .rv-track,.rv-marquee.is-live:focus-within .rv-track,.rv-marquee.is-live.is-paused .rv-track{animation-play-state:paused}
 @keyframes rvscroll{from{transform:translateX(var(--rv-pad))}to{transform:translateX(calc(var(--rv-pad) - 50% - 11px))}}
 .rv-card{flex:none;width:clamp(290px,28vw,400px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;box-shadow:0 24px 50px -30px rgba(18,18,18,.25)}
