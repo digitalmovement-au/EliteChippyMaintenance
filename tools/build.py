@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "61"
+VER = "62"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -432,7 +432,7 @@ def services_stack():
     return f'''<section class="stack-sec" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <header class="stack-head">
-      {label("Residential and commercial carpentry, Melbourne")}
+      {label("Our Services")}
       <h2 class="h-xl" id="svc-h">Carpentry and maintenance, <span class="accent">start to finish.</span></h2>
       <p>For homes, rentals, shops and offices across Melbourne. Pick a service to see what is involved, or send the lot through for a free quote.</p>
     </header>
