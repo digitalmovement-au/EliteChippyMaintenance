@@ -546,5 +546,11 @@
     });
   })();
 
+  /* ---------- reviews (mobile): load more ---------- */
+  (function () {
+    var b = $(".rv-loadmore"), m = $(".rv-marquee"); if (!b || !m) return;
+    b.addEventListener("click", function () { m.classList.add("rv-all"); b.setAttribute("aria-expanded", "true"); b.hidden = true; });
+  })();
+
   onScroll();
 })();

@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "54"
+VER = "55"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -264,9 +264,8 @@ def footer():
   </div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg class="totop-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="totop-p" cx="26" cy="26" r="23"/></svg>{ic("hammer", "i totop-i")}<span class="totop-nail" aria-hidden="true"></span></a>
-<div class="mobile-bar" aria-label="Quick contact">
-  <a href="{TEL}" class="mb-call">{ic("phone")} Call</a>
-  <a href="/contact/#quote" class="mb-quote" data-open="quote">Get Free Quote</a>
+<div class="mobile-bar" aria-label="Call Ali">
+  <a href="{TEL}" class="mb-call">{ic("phone")} Call Now</a>
 </div>'''
 
 def modals():
@@ -695,7 +694,8 @@ def included_fx(s):
 </section>'''
 
 def reviews_fx():
-    card = lambda r, hide=False: f'''<li class="rv-card"{' aria-hidden="true"' if hide else ''}><svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.3 2.2 19 0l2 5.4C13.8 7.3 10.6 11.5 10.4 17H19v19zm27 0V22C27 9.5 33.3 2.2 46 0l2 5.4C40.8 7.3 37.6 11.5 37.4 17H46v19z"/></svg><blockquote><p class="rv-t">{esc(r["text"])}</p></blockquote><div class="rv-foot"><p class="rv-by">{esc(r["name"])}</p>{'<button type="button" class="rv-more" aria-expanded="false"' + (' tabindex="-1"' if hide else '') + '>Read more</button>' if len(r["text"]) > 200 else ''}</div></li>'''
+    rank = {r["name"]: i for i, r in enumerate(sorted(REVIEWS, key=lambda r: -len(r["text"])))}
+    card = lambda r, hide=False: f'''<li class="rv-card{' rv-dup' if hide else (' rv-extra' if rank[r["name"]] > 2 else '')}" style="--o:{rank[r["name"]]}"{' aria-hidden="true"' if hide else ''}><svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.3 2.2 19 0l2 5.4C13.8 7.3 10.6 11.5 10.4 17H19v19zm27 0V22C27 9.5 33.3 2.2 46 0l2 5.4C40.8 7.3 37.6 11.5 37.4 17H46v19z"/></svg><blockquote><p class="rv-t">{esc(r["text"])}</p></blockquote><div class="rv-foot"><p class="rv-by">{esc(r["name"])}</p>{'<button type="button" class="rv-more" aria-expanded="false"' + (' tabindex="-1"' if hide else '') + '>Read more</button>' if len(r["text"]) > 200 else ''}</div></li>'''
     li = "".join(card(r) for r in REVIEWS)
     dup = "".join(card(r, True) for r in REVIEWS)
     return f'''<section class="fx fx-light rv-sec" aria-labelledby="rv-h">
@@ -703,6 +703,7 @@ def reviews_fx():
     {fx_head("Reviews", 'What Customers <span class="accent">Say.</span>', "Feedback from homeowners and businesses across Melbourne.", "rv-h")}
   </div>
   <div class="rv-marquee" aria-label="Customer reviews"><ul class="rv-track">{li}{dup}</ul></div>
+  <div class="wrap rv-more-wrap"><button type="button" class="rv-loadmore" aria-expanded="false">Load more reviews {ic("chev")}</button></div>
 </section>'''
 
 AREA_CENTRE = {"Inner Melbourne": ("Melbourne VIC", 12), "Northern suburbs": ("Coburg VIC", 11), "Eastern suburbs": ("Box Hill VIC", 11),
