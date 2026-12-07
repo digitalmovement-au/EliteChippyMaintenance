@@ -15,6 +15,8 @@
     var y = window.scrollY;
     hdr && hdr.classList.toggle("scrolled", y > 10);
     bar && bar.classList.toggle("show", y > 320);
+    var dh = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty("--sp", dh > 0 ? Math.min(1, y / dh).toFixed(4) : 0);
     ruler();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -461,7 +463,13 @@
       t.classList.toggle("show", scrollY > 500);
     }
     window.addEventListener("scroll", upd, { passive: true }); upd();
-    t.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (reduce) { window.scrollTo({ top: 0, behavior: "auto" }); return; }
+      t.classList.remove("strike"); void t.offsetWidth; t.classList.add("strike");
+      setTimeout(function () { window.scrollTo({ top: 0, behavior: "smooth" }); }, 380);
+      setTimeout(function () { t.classList.remove("strike"); }, 900);
+    });
   })();
 
   /* ---------- reviews: read more ---------- */
@@ -481,6 +489,16 @@
       b.textContent = open ? "Show less" : "Read more";
       m.classList.toggle("is-paused", !!m.querySelector(".rv-card.is-open"));
     });
+  })();
+
+  /* ---------- section labels: pencil lines draw in ---------- */
+  (function () {
+    var heads = $$(".fx-head, .bx-head");
+    if (reduce || !("IntersectionObserver" in window)) { heads.forEach(function (h) { h.classList.add("drawn"); }); return; }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    heads.forEach(function (h) { io.observe(h); });
   })();
 
   onScroll();

@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "42"
+VER = "43"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -70,6 +70,7 @@ ICONS = {
  "tag": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
  "drag": '<path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>',
  "hand": '<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V9a2 2 0 0 1 4 0v2"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.4-2.6L4 16a2 2 0 0 1 3-2.6l2 2"/>',
+ "hammer": '<path d="m15 12-8.4 8.4a2.1 2.1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.9-1.9A2 2 0 0 1 19 8.2V7l-2.3-1.1a6 6 0 0 0-2.2-.6L12 5l.9.9a4 4 0 0 1 1.1 3.5L14 9.4"/>',
  "ruler": '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
 }
 def ic(name, cls="i"):
@@ -234,6 +235,7 @@ def header(active):
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">{ic("menu", "i i-open")}{ic("close", "i i-close")}</button>
     </div>
   </div>
+<div class="hdr-rule" aria-hidden="true"><span class="hdr-rule-fill"></span></div>
 </header>'''
 
 def footer():
@@ -261,7 +263,7 @@ def footer():
     <a class="ft-fb" href="{SITE["facebook"]}" target="_blank" rel="noopener" aria-label="Elite Chippy &amp; Maintenance on Facebook">{ic("fb")}</a>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><svg class="totop-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="totop-p" cx="26" cy="26" r="23"/></svg>{ic("arrow-l", "i totop-i")}</a>
+<a class="totop" href="#top" aria-label="Back to top"><svg class="totop-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="totop-p" cx="26" cy="26" r="23"/></svg>{ic("hammer", "i totop-i")}<span class="totop-nail" aria-hidden="true"></span></a>
 <div class="mobile-bar" aria-label="Quick contact">
   <a href="{TEL}" class="mb-call">{ic("phone")} Call</a>
   <a href="/contact/#quote" class="mb-quote" data-open="quote">Get Free Quote</a>

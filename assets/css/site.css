@@ -1397,3 +1397,37 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .tape-mark{display:none}
   .tape{height:76px}
 }
+
+/* ================= carpentry touches ================= */
+/* back to top: a hammer that strikes before going up */
+.totop-i{width:24px;height:24px;transform:none;transform-origin:20% 85%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.totop:hover .totop-i{transform:rotate(-22deg)}
+.totop-nail{position:absolute;left:50%;bottom:11px;width:10px;height:3px;margin-left:-5px;border-radius:2px;background:var(--timber);opacity:0;transform:scaleX(.4)}
+.totop.strike .totop-i{animation:hammer .55s cubic-bezier(.3,.1,.3,1)}
+.totop.strike .totop-nail{animation:nail .55s ease-out}
+.totop.strike{animation:thud .55s ease-out}
+@keyframes hammer{0%{transform:rotate(0)}35%{transform:rotate(-40deg)}62%{transform:rotate(18deg)}78%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+@keyframes nail{0%,55%{opacity:0;transform:scaleX(.4)}65%{opacity:1;transform:scaleX(1.4)}100%{opacity:0;transform:scaleX(2)}}
+@keyframes thud{0%,58%{transform:none}66%{transform:translateY(2px) scale(.96)}100%{transform:none}}
+
+/* FAQ toggles turn like a screw head */
+.faq-ic{box-shadow:inset 0 0 0 2px rgba(146,102,9,.18);transition:transform .7s cubic-bezier(.3,1.4,.5,1),background .2s,color .2s}
+.faq-q[aria-expanded=true] .faq-ic{transform:rotate(225deg)}
+.fx-dark .faq-ic{box-shadow:inset 0 0 0 2px rgba(249,193,74,.22)}
+
+/* ruler under the header that fills as you scroll */
+.site-header{position:sticky}
+.hdr-rule{position:absolute;left:0;right:0;bottom:-1px;height:5px;pointer-events:none;overflow:hidden;
+  background:repeating-linear-gradient(90deg,rgba(249,193,74,.28) 0 1px,transparent 1px 10px) 0 100%/100% 3px no-repeat,
+             repeating-linear-gradient(90deg,rgba(249,193,74,.4) 0 1px,transparent 1px 50px) 0 100%/100% 5px no-repeat;opacity:0;transition:opacity .3s}
+.site-header.scrolled .hdr-rule{opacity:1}
+.hdr-rule-fill{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:var(--gold-grad)}
+
+/* section labels: lines draw in like a pencil mark */
+.fx-head .lbl::before,.fx-head .lbl::after,.bx-head .lbl::before,.bx-head .lbl::after{transition:transform .9s .15s cubic-bezier(.6,0,.2,1)}
+.fx-head .lbl::before,.bx-head .lbl::before{transform-origin:100% 50%}
+.fx-head .lbl::after,.bx-head .lbl::after{transform-origin:0 50%}
+.fx-head:not(.drawn) .lbl::before,.fx-head:not(.drawn) .lbl::after,.bx-head:not(.drawn) .lbl::before,.bx-head:not(.drawn) .lbl::after{transform:scaleX(0)}
+.fx-head .lbl::before,.fx-head .lbl::after,.bx-head .lbl::before,.bx-head .lbl::after{width:44px}
+
+@media (prefers-reduced-motion:reduce){.totop.strike .totop-i,.totop.strike .totop-nail,.totop.strike{animation:none}.faq-ic{transition:none}}
