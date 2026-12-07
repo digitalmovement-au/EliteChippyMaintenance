@@ -1482,3 +1482,12 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .banner .btn-line-light{background:#fff;border-color:#fff;color:var(--ink);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .banner .btn-line-light .i{width:30px;height:30px;padding:7px;margin-left:-6px;border-radius:50%;background:var(--gold-grad);color:#120d03}
 .banner .btn-line-light:hover{background:var(--timber-t);border-color:var(--timber-t);color:var(--ink)}
+/* services heading uses the same tag style */
+.stack-head .lbl{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:30px;
+  border:1px solid rgba(249,193,74,.45);background:rgba(249,193,74,.08);font-size:.78rem;position:relative;overflow:hidden}
+.stack-head .lbl::before{content:"";width:8px;height:8px;border-radius:50%;opacity:1;flex:none;
+  background:radial-gradient(circle at 35% 35%,#fff4cf,#f9c14a 45%,#a97a26);box-shadow:0 0 0 3px rgba(249,193,74,.18)}
+.stack-head .lbl::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;height:auto;opacity:1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.stack-head.drawn .lbl::after{animation:lblsheen 1.2s .2s ease-out both}
+@media (prefers-reduced-motion:reduce){.stack-head.drawn .lbl::after{animation:none}}

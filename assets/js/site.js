@@ -493,7 +493,7 @@
 
   /* ---------- section labels: pencil lines draw in ---------- */
   (function () {
-    var heads = $$(".fx-head, .bx-head");
+    var heads = $$(".fx-head, .bx-head, .stack-head");
     if (reduce || !("IntersectionObserver" in window)) { heads.forEach(function (h) { h.classList.add("drawn"); }); return; }
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); } });
