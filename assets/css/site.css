@@ -840,7 +840,7 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .split .accent .wi{background:linear-gradient(100deg,#f9c14a 0%,#fbd36e 30%,#fff4cf 50%,#fbd36e 70%,#f6a92c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldsweep 5s 1.4s ease-in-out infinite}
 
 /* ---- container widths: 1440px desktops/laptops, 1880px large screens ---- */
-@media (min-width:1920px){
+@media (min-width:1600px){
   :root{--wrap:1880px}
   body{font-size:17.5px}
   .h-hero{font-size:5.8rem}
@@ -1068,7 +1068,7 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .wk-track .wk-item{height:440px;scroll-snap-align:none}
 @media (max-width:640px){.wk-track .wk-item{height:300px}.wk-track{animation-duration:45s}}
 @media (prefers-reduced-motion:reduce){.wk-marquee{overflow-x:auto}.wk-track{animation:none}}
-@media (min-width:1920px){.wk-track .wk-item{height:520px}}
+@media (min-width:1600px){.wk-track .wk-item{height:520px}}
 
 /* ================= no reveal animations ================= */
 .banner-bg,.banner-copy,.banner-form,.banner .crumbs,.banner .lbl,.banner .lead,.banner .btns,.banner-trust,.phero-card,.quick{animation:none!important}
