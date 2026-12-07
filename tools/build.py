@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "41"
+VER = "42"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -687,7 +687,7 @@ def included_fx(s):
         <div class="prose">{paras}</div>
         <div class="stk-btns">{btn_quote(job=s["key"])}<a class="stk-link" href="/contact/#book">{ic("cal")} Book a Time</a></div>
       </div>
-      <figure class="inc-frame">{img(ph[0], ph[1], ph[2], ph[3])}</figure>
+      <figure class="inc-frame">{img(ph[0], ph[1], ph[2], ph[3])}<figcaption class="inc-badge"><span class="inc-badge-ic">{ic("shield")}</span><span>Qualified<br>carpenter</span></figcaption></figure>
     </div>
   </div>
 </section>'''
