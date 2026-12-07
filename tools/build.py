@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "62"
+VER = "63"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -461,7 +461,6 @@ def before_after(n="02"):
       <span class="ba-line" aria-hidden="true"><span class="ba-knob">{ic("drag")}</span></span>
       <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(j["title"])}">
     </div>
-    <span class="ba-hint" aria-hidden="true">{ic("drag")} Drag to compare</span>
   </div>
   <div class="bx-body">
     <h3 class="bx-h">{j["title"]}</h3>
