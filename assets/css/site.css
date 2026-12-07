@@ -1580,3 +1580,4 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .bk-lead{margin-left:auto;margin-right:auto}
   .bk-details{text-align:left}
 }
+@media (max-width:768px){.ft-cta p,.ft-brand p{margin-left:auto;margin-right:auto}}
