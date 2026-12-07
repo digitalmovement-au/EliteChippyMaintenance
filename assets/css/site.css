@@ -1431,3 +1431,4 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .fx-head .lbl::before,.fx-head .lbl::after,.bx-head .lbl::before,.bx-head .lbl::after{width:44px}
 
 @media (prefers-reduced-motion:reduce){.totop.strike .totop-i,.totop.strike .totop-nail,.totop.strike{animation:none}.faq-ic{transition:none}}
+.banner + .rv-sec{border-top:0}

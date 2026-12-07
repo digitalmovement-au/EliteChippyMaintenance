@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "43"
+VER = "44"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -795,6 +795,7 @@ def build_about():
     body = f'''{hero_page("About Elite Chippy &amp; Maintenance", "Ali, qualified carpenter in Melbourne",
         "Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses.",
         [("Home", "/"), ("About Ali", None)], ("/img/stock/pencil-mark.webp", "Marking a cut line on timber"))}
+{reviews_fx()}
 {about_fx("What You Can Count On", 'Four Things That <span class="accent">Do Not Change.</span>', "Residential and commercial carpentry, repairs and maintenance across Melbourne.")}
 {how_fx()}
 {svc_grid_fx(None, "What Ali Does", 'Carpentry, Repairs <span class="accent">and Maintenance.</span>', "Residential and commercial work across Melbourne.")}
