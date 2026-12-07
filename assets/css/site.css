@@ -1491,3 +1491,9 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
 .stack-head.drawn .lbl::after{animation:lblsheen 1.2s .2s ease-out both}
 @media (prefers-reduced-motion:reduce){.stack-head.drawn .lbl::after{animation:none}}
+/* about panels: the opened (hover) look is the resting state */
+.pnls li,.pnls li:hover,.pnls li:focus-within{flex:1}
+.pnl img{filter:none;transform:scale(1)}
+.pnls li:hover .pnl img,.pnls li:focus-within .pnl img{transform:scale(1.05)}
+.pnl::before{transform:scaleX(1)}
+.pnl-more,.pnls li .pnl-more{grid-template-rows:1fr;opacity:1;margin-top:10px}
