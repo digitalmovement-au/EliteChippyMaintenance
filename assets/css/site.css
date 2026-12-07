@@ -1477,3 +1477,8 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .fx-head.drawn .lbl::after,.bx-head.drawn .lbl::after{animation:lblsheen 1.2s .2s ease-out both}
 @keyframes lblsheen{to{left:130%}}
 @media (prefers-reduced-motion:reduce){.fx-head.drawn .lbl::after,.bx-head.drawn .lbl::after{animation:none}}
+
+/* ---- banner phone button: white, easy to spot on the dark photo ---- */
+.banner .btn-line-light{background:#fff;border-color:#fff;color:var(--ink);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.banner .btn-line-light .i{width:30px;height:30px;padding:7px;margin-left:-6px;border-radius:50%;background:var(--gold-grad);color:#120d03}
+.banner .btn-line-light:hover{background:var(--timber-t);border-color:var(--timber-t);color:var(--ink)}
