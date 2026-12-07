@@ -256,7 +256,7 @@ JOBS = [  # real before/after photos from Ali's Facebook page
 ]
 
 REVIEWS = [  # Google reviews of Ali (from his previous site); only ones that name Ali, none that name the old business
-    {"name": "Naomi S.", "text": "What really stood out to me was Ali's exceptional attention to detail. … Ali was respectful of my home, always keeping the work area tidy and cleaning up thoroughly at the end of each day."},
+    {"name": "Naomi S.", "text": "What really stood out to me was Ali's exceptional attention to detail. Whether it was the perfect alignment of shelves, the smoothness of the finish, or the way everything was perfectly measured and installed, it was clear that he truly cares about the quality of his work. Ali was respectful of my home, always keeping the work area tidy and cleaning up thoroughly at the end of each day."},
     {"name": "Vimukthi L.", "text": "Superb service by Ali. The job was done perfectly. Very easy dealing with him as well. His follow-ups are amazing and he always makes sure to communicate diligently."},
     {"name": "Ali I.", "text": "I use Ali for all my jobs, always professional and on time. And by far the best price!"},
     {"name": "Lyndon T.", "text": "Al did a great job replacing my rotted post in my house eaves. Thanks Al for the help."},

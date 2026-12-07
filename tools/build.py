@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "34"
+VER = "35"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -698,7 +698,7 @@ def included_fx(s):
 </section>'''
 
 def reviews_fx():
-    card = lambda r, hide=False: f'''<li class="rv-card"{' aria-hidden="true"' if hide else ''}><svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.3 2.2 19 0l2 5.4C13.8 7.3 10.6 11.5 10.4 17H19v19zm27 0V22C27 9.5 33.3 2.2 46 0l2 5.4C40.8 7.3 37.6 11.5 37.4 17H46v19z"/></svg><blockquote><p>{esc(r["text"])}</p></blockquote><p class="rv-by"><span class="rv-line"></span>{esc(r["name"])}</p></li>'''
+    card = lambda r, hide=False: f'''<li class="rv-card"{' aria-hidden="true"' if hide else ''}><svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.3 2.2 19 0l2 5.4C13.8 7.3 10.6 11.5 10.4 17H19v19zm27 0V22C27 9.5 33.3 2.2 46 0l2 5.4C40.8 7.3 37.6 11.5 37.4 17H46v19z"/></svg><blockquote><p class="rv-t">{esc(r["text"])}</p></blockquote>{'<button type="button" class="rv-more" aria-expanded="false"' + (' tabindex="-1"' if hide else '') + '>Read more</button>' if len(r["text"]) > 200 else ''}<p class="rv-by"><span class="rv-line"></span>{esc(r["name"])}</p></li>'''
     li = "".join(card(r) for r in REVIEWS)
     dup = "".join(card(r, True) for r in REVIEWS)
     return f'''<section class="fx fx-light rv-sec" aria-labelledby="rv-h">

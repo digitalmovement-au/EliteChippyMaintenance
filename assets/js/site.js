@@ -458,5 +458,18 @@
     t.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
   })();
 
+  /* ---------- reviews: read more ---------- */
+  (function () {
+    var m = $(".rv-marquee"); if (!m) return;
+    m.addEventListener("click", function (e) {
+      var b = e.target.closest(".rv-more"); if (!b) return;
+      var card = b.closest(".rv-card"), open = !card.classList.contains("is-open");
+      card.classList.toggle("is-open", open);
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.textContent = open ? "Show less" : "Read more";
+      m.classList.toggle("is-paused", !!m.querySelector(".rv-card.is-open"));
+    });
+  })();
+
   onScroll();
 })();
