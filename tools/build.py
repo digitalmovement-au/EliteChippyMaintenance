@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "63"
+VER = "64"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -645,6 +645,21 @@ def accent_last(t, n=2):
     if len(w) <= n: return f'<span class="accent">{t}.</span>'
     return " ".join(w[:-n]) + ' <span class="accent">' + " ".join(w[-n:]) + '.</span>'
 
+def services_cards():
+    cards = ""
+    for s in SERVICES:
+        ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in s["included"][:3])
+        cards += f'''<li><a class="sg sg-home" href="/{s["slug"]}/">
+  <span class="sg-img">{img(s["card"], s["name"] + " in Melbourne", 800, 533)}<span class="stk-tag">{TAGS[s["slug"]]}</span></span>
+  <span class="sg-b"><span class="sg-t">{s["name"]}</span><span class="sg-s">{s["short"]}</span><span class="sg-ticks">{ticks}</span><span class="sg-more">Learn More {ic("arrow")}</span></span></a></li>'''
+    return f'''<section class="fx fx-dark" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    {fx_head("Our Services", 'Carpentry and Maintenance, <span class="accent">Start to Finish.</span>', "For homes, rentals, shops and offices across Melbourne. Pick a service to see what is involved, or send the lot through for a free quote.", "svc-h")}
+    <ul class="sg-grid">{cards}</ul>
+    {strip_cta("Not sure which one it is?", "Describe the job and add a photo. Ali will work out what it needs and quote it.", True)}
+  </div>
+</section>'''
+
 def svc_grid_fx(exclude=None, lbl="Also from Elite Chippy", title='More Carpentry <span class="accent">Services.</span>', text="Carpentry, repairs and maintenance for homes, rentals, shops and offices across Melbourne."):
     cards = ""
     for i, s in enumerate(SERVICES, 1):
@@ -773,7 +788,7 @@ def build_home():
         None, ("/img/stock/deck-shadesail.webp", "Timber deck built beside a weatherboard home"), quick=True, home=True)}
 {trust()}
 {reviews_fx()}
-{services_stack()}
+{services_cards()}
 {before_after()}
 {about_fx()}
 {how_fx()}
