@@ -1616,3 +1616,5 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .sg-tick .i{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--gold-grad);color:#120d03;stroke-width:3;margin-top:1px}
 .fx .strip{margin-top:clamp(32px,4vw,48px)}
 @media (max-width:768px){.sg-ticks{justify-items:center}.sg-tick{text-align:left}}
+@media (min-width:769px){.sg-home .sg-s{min-height:calc(.94rem * 1.55 * 2)}}
+.sg-home .sg-s{line-height:1.55}
