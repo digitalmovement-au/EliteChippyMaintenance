@@ -501,5 +501,55 @@
     heads.forEach(function (h) { io.observe(h); });
   })();
 
+  /* ---------- service areas: list + map ---------- */
+  (function () {
+    var box = $("[data-areas]"); if (!box) return;
+    var map = $("[data-am-map]", box), label = $("[data-am-label]", box), search = $("[data-am-search]", box), none = $("[data-am-none]", box);
+    var regions = $$("[data-region]", box);
+    function show(q, z, name) {
+      map.src = "https://www.google.com/maps?q=" + encodeURIComponent(q + ", Australia") + "&z=" + z + "&output=embed";
+      label.textContent = name;
+    }
+    function open(r, on) {
+      r.classList.toggle("is-open", on);
+      $(".am-head", r).setAttribute("aria-expanded", on ? "true" : "false");
+      $(".am-body", r).hidden = !on;
+    }
+    function clearSubs() { $$(".am-sub", box).forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); }
+    regions.forEach(function (r) {
+      var h = $(".am-head", r);
+      h.addEventListener("click", function () {
+        var on = !r.classList.contains("is-open");
+        regions.forEach(function (o) { if (o !== r && !search.value) open(o, false); });
+        open(r, on || !!search.value);
+        clearSubs();
+        show(h.getAttribute("data-q"), h.getAttribute("data-z"), $(".am-name", r).textContent);
+      });
+      $$(".am-sub", r).forEach(function (b) {
+        b.addEventListener("click", function () {
+          clearSubs(); b.setAttribute("aria-pressed", "true");
+          show(b.getAttribute("data-q"), 14, b.textContent + ", " + $(".am-name", r).textContent);
+        });
+      });
+    });
+    search.addEventListener("input", function () {
+      var v = search.value.trim().toLowerCase(), any = false, first = null;
+      regions.forEach(function (r) {
+        var hit = false;
+        $$(".am-sub", r).forEach(function (b) {
+          var m = !v || b.textContent.toLowerCase().indexOf(v) > -1;
+          b.parentNode.hidden = !m; if (m && v) { hit = true; first = first || b; }
+        });
+        var nameHit = v && $(".am-name", r).textContent.toLowerCase().indexOf(v) > -1;
+        r.hidden = !!v && !hit && !nameHit;
+        if (v) { open(r, hit || nameHit); if (nameHit) $$(".am-sub", r).forEach(function (b) { b.parentNode.hidden = false; }); }
+        if (hit || nameHit) any = true;
+      });
+      if (!v) regions.forEach(function (r, i) { r.hidden = false; open(r, i === 0); });
+      none.hidden = !v || any;
+      if (first && v.length > 2) { clearSubs(); first.setAttribute("aria-pressed", "true"); show(first.getAttribute("data-q"), 14, first.textContent); }
+    });
+  })();
+
   onScroll();
 })();

@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "44"
+VER = "45"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -587,13 +587,13 @@ def how_fx():
 </section>'''
 
 def work_fx():
-    items = [("/img/jobs/entry-wall-after.webp", "New wall, frame and door by Ali", 552, 766, "Ali's job", "New wall, frame and door"),
-             ("/img/deck-shadesail-800.webp", "Hardwood deck with a spiral stair, built by Ali", 800, 800, "Ali's job", "Deck and spiral stair"),
-             ("/img/fitout-joinery-800.webp", "Interior wall framing by Ali", 800, 800, "Ali's job", "Interior framing"),
-             ("/img/jobs/skirting-repair-after.webp", "Skirting repair by Ali", 724, 728, "Ali's job", "Wall and skirting repair"),
-             ("/img/pergola-beams-800.webp", "Roof trusses going up", 800, 800, "Ali's job", "Roof trusses"),
-             ("/img/door-install-800.webp", "Cavity sliding door with frosted glass", 800, 800, "Ali's job", "Cavity sliding door"),
-             ("/img/office-fitout-800.webp", "Wall framing on a large build", 800, 600, "Ali's job", "Framing")]
+    items = [("/img/jobs/entry-wall-after.webp", "New wall, frame and door by Ali", 552, 766, "", "New wall, frame and door"),
+             ("/img/deck-shadesail-800.webp", "Hardwood deck with a spiral stair, built by Ali", 800, 800, "", "Deck and spiral stair"),
+             ("/img/fitout-joinery-800.webp", "Interior wall framing by Ali", 800, 800, "", "Interior framing"),
+             ("/img/jobs/skirting-repair-after.webp", "Skirting repair by Ali", 724, 728, "", "Wall and skirting repair"),
+             ("/img/pergola-beams-800.webp", "Roof trusses going up", 800, 800, "", "Roof trusses"),
+             ("/img/door-install-800.webp", "Cavity sliding door with frosted glass", 800, 800, "", "Cavity sliding door"),
+             ("/img/office-fitout-800.webp", "Wall framing on a large build", 800, 600, "", "Framing")]
     li = "".join(f'<li class="wk-item">{img(s, a, w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
     dup = "".join(f'<li class="wk-item" aria-hidden="true">{img(s, "", w, h)}<span class="wk-cap">{f"<em>{t}</em>" if t else ""}{c}</span></li>' for s, a, w, h, t, c in items)
     return f'''<section class="fx fx-dark" aria-labelledby="work-h">
@@ -705,15 +705,39 @@ def reviews_fx():
   <div class="rv-marquee" aria-label="Customer reviews"><ul class="rv-track">{li}{dup}</ul></div>
 </section>'''
 
+AREA_CENTRE = {"Inner Melbourne": ("Melbourne VIC", 12), "Northern suburbs": ("Coburg VIC", 11), "Eastern suburbs": ("Box Hill VIC", 11),
+               "South-east": ("Dandenong VIC", 11), "Bayside": ("Sandringham VIC", 12), "Western suburbs": ("Sunshine VIC", 11)}
+
+def map_src(q, z):
+    from urllib.parse import quote
+    return f"https://www.google.com/maps?q={quote(q + ', Australia')}&z={z}&output=embed"
+
 def areas_fx():
-    cards = "".join(f'''<li class="ar"><div class="stk-top"><span class="stk-n">0{i}</span><span class="stk-tag">{ic("pin")} Melbourne</span></div>
-<h2 class="ar-h">{n}</h2><p>{d}</p>
-<ul class="ar-subs">{"".join(f"<li>{x.strip()}</li>" for x in sub.split(","))}<li>And surrounds</li></ul>
-{btn_quote(cls="btn btn-primary btn-sm")}</li>''' for i, (n, d, sub) in enumerate(AREAS, 1))
+    regions = ""
+    for i, (n, d, sub) in enumerate(AREAS):
+        q, z = AREA_CENTRE[n]
+        subs = "".join(f'<li><button type="button" class="am-sub" data-q="{esc((x.strip() if x.strip() != "CBD" else "Melbourne CBD") + " VIC")}" aria-pressed="false">{x.strip()}</button></li>' for x in sub.split(","))
+        regions += f'''<li class="am-region{' is-open' if i == 0 else ''}" data-region>
+  <button type="button" class="am-head" data-q="{esc(q)}" data-z="{z}" aria-expanded="{'true' if i == 0 else 'false'}" aria-controls="am-r{i}">
+    <span class="am-pin">{ic("pin")}</span><span class="am-name">{n}</span><span class="am-count">{len(sub.split(","))}+ suburbs</span><span class="am-chev">{ic("chev")}</span>
+  </button>
+  <div class="am-body" id="am-r{i}"{'' if i == 0 else ' hidden'}><p>{d}</p><ul class="am-subs">{subs}<li><span class="am-more">And surrounds</span></li></ul></div>
+</li>'''
+    q0, z0 = AREA_CENTRE[AREAS[0][0]]
     return f'''<section class="fx fx-light" aria-labelledby="ar-h">
   <div class="wrap">
-    {fx_head("Service Areas", 'Carpentry <span class="accent">Across Melbourne.</span>', "Ali works across Melbourne, residential and commercial. Not sure if your suburb is covered? Call Ali and ask.", "ar-h")}
-    <ul class="ar-grid">{cards}</ul>
+    {fx_head("Service Areas", 'Carpentry <span class="accent">Across Melbourne.</span>', "Pick an area or a suburb to see it on the map. Not sure if yours is covered? Search it or call Ali.", "ar-h")}
+    <div class="am" data-areas>
+      <div class="am-panel">
+        <label class="am-search"><span class="sr-only">Search your suburb</span>{ic("pin")}<input type="search" placeholder="Search your suburb, e.g. Preston" autocomplete="off" data-am-search></label>
+        <p class="am-none" data-am-none hidden>Not on the list? Ali covers surrounding suburbs too. <a href="{TEL}">Call {PH}</a> to check.</p>
+        <ul class="am-list">{regions}</ul>
+      </div>
+      <div class="am-map map-card">
+        <iframe title="Map of the selected Melbourne service area" src="{map_src(q0, z0)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-am-map></iframe>
+        <div class="map-info"><span class="stk-tag">Showing</span><strong data-am-label>{AREAS[0][0]}</strong>{btn_quote(cls="btn btn-primary btn-sm")}</div>
+      </div>
+    </div>
     <p class="fx-note">Outside these areas? Ask anyway. Call Ali on <a href="{TEL}">{PH}</a>.</p>
   </div>
 </section>'''

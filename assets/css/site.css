@@ -1432,3 +1432,36 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){.totop.strike .totop-i,.totop.strike .totop-nail,.totop.strike{animation:none}.faq-ic{transition:none}}
 .banner + .rv-sec{border-top:0}
+
+/* ================= service areas: list + live map ================= */
+.am{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,3vw,40px);align-items:start}
+.am-panel{display:flex;flex-direction:column;gap:12px}
+.am-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px;box-shadow:0 14px 30px -24px rgba(18,18,18,.3)}
+.am-search .i{width:18px;height:18px;color:var(--gold-ink);flex:none}
+.am-search input{flex:1;border:0;background:none;padding:16px 0;font:inherit;font-size:1rem;outline:none;min-width:0}
+.am-search:focus-within{border-color:var(--timber);box-shadow:0 0 0 4px rgba(249,193,74,.2)}
+.am-none{margin:0;padding:12px 16px;border-radius:12px;background:var(--timber-t);font-size:.95rem}
+.am-none a{color:var(--gold-ink);font-weight:700}
+.am-list{display:grid;gap:10px}
+.am-region{background:#fff;border:1px solid var(--line);border-radius:16px;transition:border-color .25s,box-shadow .25s}
+.am-region.is-open{border-color:rgba(249,193,74,.6);box-shadow:0 20px 40px -28px rgba(146,102,9,.45)}
+.am-head{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:none;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.am-pin{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--timber-t);color:var(--gold-ink);flex:none;transition:background .25s,color .25s}
+.am-pin .i{width:18px;height:18px}
+.am-region.is-open .am-pin{background:var(--gold-grad);color:#120d03}
+.am-name{font-family:var(--f-h);font-weight:800;font-size:1.1rem;letter-spacing:-.01em;flex:1}
+.am-count{font-size:.82rem;color:var(--muted)}
+.am-chev{display:grid;place-items:center;color:var(--muted);transition:transform .3s}
+.am-chev .i{width:18px;height:18px}
+.am-region.is-open .am-chev{transform:rotate(180deg)}
+.am-body{padding:0 18px 18px 68px}
+.am-body p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.am-subs{display:flex;flex-wrap:wrap;gap:8px}
+.am-sub,.am-more{display:inline-block;font:inherit;font-size:.86rem;font-weight:600;padding:7px 13px;border-radius:20px;background:var(--off);border:1px solid var(--line);color:var(--ink)}
+.am-sub{cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.am-sub:hover{border-color:var(--timber);transform:translateY(-2px)}
+.am-sub[aria-pressed=true]{background:var(--gold-grad);border-color:transparent;color:#120d03}
+.am-more{color:var(--muted);background:none;border-style:dashed}
+.am-map iframe{height:clamp(420px,42vw,600px)}
+.am-map .map-info .btn{margin-left:auto}
+@media (max-width:900px){.am{grid-template-columns:1fr}.am-map{position:static;order:-1}.am-map iframe{height:340px}.am-body{padding-left:18px}}
