@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = SITE["domain"]
 PH, TEL = SITE["phone"], "tel:" + SITE["phone_intl"]
 EMAIL_WBR = SITE["email"].replace("@", "<wbr>@")
-VER = "48"
+VER = "49"
 
 SMALL = set("a an the and but or nor for so yet at by in of on to as from with into via per vs".split())
 def tc_text(t, state):
@@ -557,7 +557,7 @@ def faq_block(title, items, intro="Anything else, ask Ali directly.", idp="faq",
 def fx_head(lbl, title, text, hid):
     return f'<header class="fx-head">{label(lbl)}<h2 class="h-xl" id="{hid}">{title}</h2><p>{text}</p></header>'
 
-def about_fx(lbl="About Elite Chippy &amp; Maintenance", title='Ali, Qualified Carpenter <span class="accent">in Melbourne.</span>', text="Elite Chippy &amp; Maintenance is Ali: quality carpentry, repairs and property maintenance across Melbourne, for homes and businesses."):
+def about_fx(lbl="About Elite Chippy &amp; Maintenance", title='Straight to <span class="accent">the Carpenter.</span>', text="No call centre and no middleman. The qualified carpenter who quotes your job is the one who does the work, for homes and businesses right across Melbourne."):
     panels = [("Qualified Carpenter", FOUR[0][1], "/img/stock/pencil-mark.webp", "Marking a cut line on timber", "/about/", "More About Ali", ""),
               ("Free Quotes", FOUR[1][1], "/img/stock/tools-flatlay.webp", "Carpentry tools laid out", "/contact/#quote", "Get Free Quote", "quote"),
               ("Homes and Businesses", FOUR[2][1], "/img/stock/office-fitout.webp", "Office fit-out", "/services/", "See Services", ""),
