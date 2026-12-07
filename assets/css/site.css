@@ -1565,3 +1565,18 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 /* about panels on mobile: stacked with a fixed height each */
 @media (max-width:900px){.pnls li,.pnls li:hover,.pnls li:focus-within{flex:none;height:340px}}
 @media (max-width:768px){.pnl-more>span{justify-self:center}.pnl-cta{justify-content:center}}
+/* mobile footer: centred headings and links, room for the Call Now button */
+@media (max-width:768px){
+  .site-footer .foot-h{justify-content:center}
+  .ft-2col{grid-template-columns:1fr;row-gap:11px}
+  .ft-cta .btn{margin-left:auto;margin-right:auto}
+  .ft-book{justify-content:center}
+  .ft-base{gap:14px}
+  .site-footer{padding-bottom:110px!important}
+  .ft-cols{row-gap:36px}
+  /* contact page heading block */
+  .bk-copy{text-align:center}
+  .bk-copy .crumbs ol,.bk-copy .lbl{justify-content:center}
+  .bk-lead{margin-left:auto;margin-right:auto}
+  .bk-details{text-align:left}
+}
