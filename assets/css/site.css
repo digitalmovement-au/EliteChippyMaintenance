@@ -1465,3 +1465,15 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .am-map iframe{height:clamp(420px,42vw,600px)}
 .am-map .map-info .btn{margin-left:auto}
 @media (max-width:900px){.am{grid-template-columns:1fr}.am-map{position:static;order:-1}.am-map iframe{height:340px}.am-body{padding-left:18px}}
+
+/* ---- centred section labels: gold-edged tag with a nail-head dot, no side lines ---- */
+.fx-head .lbl,.bx-head .lbl{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:30px;
+  border:1px solid rgba(249,193,74,.45);background:rgba(249,193,74,.08);font-size:.78rem;position:relative;overflow:hidden}
+.fx-light .fx-head .lbl,.bx-head .lbl{border-color:rgba(148,102,9,.3);background:rgba(249,193,74,.12)}
+.fx-head .lbl::before,.bx-head .lbl::before{content:"";width:8px;height:8px;border-radius:50%;opacity:1;flex:none;transform:none!important;
+  background:radial-gradient(circle at 35% 35%,#fff4cf,#f9c14a 45%,#a97a26);box-shadow:0 0 0 3px rgba(249,193,74,.18)}
+.fx-head .lbl::after,.bx-head .lbl::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;height:auto;opacity:1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)!important;transition:none}
+.fx-head.drawn .lbl::after,.bx-head.drawn .lbl::after{animation:lblsheen 1.2s .2s ease-out both}
+@keyframes lblsheen{to{left:130%}}
+@media (prefers-reduced-motion:reduce){.fx-head.drawn .lbl::after,.bx-head.drawn .lbl::after{animation:none}}
