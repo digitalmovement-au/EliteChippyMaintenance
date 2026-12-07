@@ -1592,3 +1592,9 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .mobile-bar,.totop{transition:opacity .3s,visibility .3s,transform .3s}
   .at-end .mobile-bar,.at-end .totop{opacity:0;visibility:hidden;pointer-events:none}
 }
+/* mobile: "More carpentry services" cards centred */
+@media (max-width:768px){
+  .sg-b{text-align:center;align-items:center}
+  .sg-more{justify-content:center}
+  .sg-img .stk-tag{left:50%;transform:translateX(-50%);white-space:nowrap}
+}
