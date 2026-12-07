@@ -1340,7 +1340,8 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .rv-track{align-items:flex-start}
 .rv-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
 .rv-card.is-open .rv-t{display:block;-webkit-line-clamp:unset;overflow:visible}
-.rv-card:has(.rv-more) blockquote{margin-bottom:10px}
-.rv-more{align-self:flex-start;background:none;border:0;padding:0;margin:0 0 20px;font:inherit;font-family:var(--f-h);font-weight:800;font-size:.85rem;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rv-more{align-self:flex-start;background:none;border:0;padding:0;margin:0;font:inherit;font-family:var(--f-h);font-weight:800;font-size:.85rem;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rv-more:hover{color:var(--ink)}
 .rv-marquee.is-paused .rv-track{animation-play-state:paused}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.rv-foot .rv-by{margin:0}
