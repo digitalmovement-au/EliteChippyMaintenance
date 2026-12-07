@@ -1564,3 +1564,4 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 }
 /* about panels on mobile: stacked with a fixed height each */
 @media (max-width:900px){.pnls li,.pnls li:hover,.pnls li:focus-within{flex:none;height:340px}}
+@media (max-width:768px){.pnl-more>span{justify-self:center}.pnl-cta{justify-content:center}}
