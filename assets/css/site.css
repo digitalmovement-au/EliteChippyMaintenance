@@ -1598,3 +1598,11 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
   .sg-more{justify-content:center}
   .sg-img .stk-tag{left:50%;transform:translateX(-50%);white-space:nowrap}
 }
+
+/* mobile banner: photo sits behind the heading only (less stretching, sharper), fades into dark behind the form */
+@media (max-width:1020px){
+  .banner{background:var(--char)}
+  .banner-bg{bottom:auto;height:var(--copy-h,720px)}
+  .banner-bg img{object-position:center 40%}
+  .banner-bg::after{background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.42) 40%,rgba(10,10,10,.6) 78%,var(--char) 100%)!important}
+}

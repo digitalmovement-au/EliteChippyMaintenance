@@ -558,5 +558,12 @@
     new IntersectionObserver(function (en) { document.body.classList.toggle("at-end", en[0].isIntersecting); }, { threshold: 0.2 }).observe(end);
   })();
 
+  /* ---------- banner (mobile): photo only behind the heading block ---------- */
+  (function () {
+    var b = $(".banner"), c = b && $(".banner-copy", b); if (!c) return;
+    function fit() { b.style.setProperty("--copy-h", Math.round(c.getBoundingClientRect().bottom - b.getBoundingClientRect().top + 56) + "px"); }
+    fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
+  })();
+
   onScroll();
 })();
