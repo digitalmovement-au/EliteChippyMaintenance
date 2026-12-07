@@ -1498,5 +1498,5 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .pnl::before{transform:scaleX(1)}
 .pnl-more,.pnls li .pnl-more{grid-template-rows:1fr;opacity:1;margin-top:10px}
 /* about panels: same text block height so titles and links line up */
-.pnl-d{min-height:calc(1.55em * 3)}
-@media (max-width:1100px){.pnl-d{min-height:0}}
+.pnl-more>.pnl-d{min-height:calc(1.55em * 3)}
+@media (max-width:1100px){.pnl-more>.pnl-d{min-height:0}}
