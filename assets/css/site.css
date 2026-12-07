@@ -1346,3 +1346,8 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 .rv-more:hover{color:var(--ink)}
 .rv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
 .rv-foot .rv-by{margin:0}
+/* before & after: centred card text */
+.bx-body{text-align:center;align-items:center}
+.bx-done{justify-content:center}
+.bx-body .btn{align-self:center}
+.bx-h{margin-top:0}
