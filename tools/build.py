@@ -648,7 +648,7 @@ def accent_last(t, n=2):
 def services_cards():
     cards = ""
     for s in SERVICES:
-        ticks = "".join(f'<li>{ic("check")}{t}</li>' for t in s["included"][:3])
+        ticks = "".join(f'<span class="sg-tick">{ic("check")}{t}</span>' for t in s["included"][:3])
         cards += f'''<li><a class="sg sg-home" href="/{s["slug"]}/">
   <span class="sg-img">{img(s["card"], s["name"] + " in Melbourne", 800, 533)}<span class="stk-tag">{TAGS[s["slug"]]}</span></span>
   <span class="sg-b"><span class="sg-t">{s["name"]}</span><span class="sg-s">{s["short"]}</span><span class="sg-ticks">{ticks}</span><span class="sg-more">Learn More {ic("arrow")}</span></span></a></li>'''

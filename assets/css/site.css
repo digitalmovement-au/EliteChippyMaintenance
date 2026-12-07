@@ -1612,7 +1612,7 @@ html:has(body.nav-open),html:has(body.modal-open){overflow:hidden}
 
 /* home: services as a card grid */
 .sg-ticks{display:grid;gap:7px;margin:0 0 18px;padding:0;list-style:none}
-.sg-ticks li{display:flex;align-items:flex-start;gap:8px;font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.4}
-.sg-ticks .i{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--gold-grad);color:#120d03;stroke-width:3;margin-top:1px}
+.sg-tick{display:flex;align-items:flex-start;gap:8px;font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.4}
+.sg-tick .i{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--gold-grad);color:#120d03;stroke-width:3;margin-top:1px}
 .fx .strip{margin-top:clamp(32px,4vw,48px)}
-@media (max-width:768px){.sg-ticks{justify-items:center}.sg-ticks li{text-align:left}}
+@media (max-width:768px){.sg-ticks{justify-items:center}.sg-tick{text-align:left}}
